@@ -97,18 +97,6 @@
   gap: 0.75rem;
 }
 
-.hero__principles {
-  display: flex;
-  justify-content: space-between;
-  gap: 1.5rem;
-  margin-block: 1.75rem auto;
-  padding-bottom: 2rem;
-}
-
-.hero__principles > div { max-width: 27ch; }
-.hero__principles > div:last-child { text-align: right; }
-.hero__principles h2 { color: var(--accent); font: var(--fw-mono) var(--fs-label) var(--font-mono); letter-spacing: var(--track-label); text-transform: uppercase; }
-.hero__principles p { margin-top: .5rem; font-size: var(--fs-small); line-height: 1.5; }
 .hero__cta-note { font-weight: var(--fw-body); letter-spacing: .02em; text-transform: none; }
 .business-panel { padding-block: 2rem 5rem; }
 .business-panel details { border-block: 1px solid var(--line); padding: 1rem 0; max-inline-size: 32rem; }

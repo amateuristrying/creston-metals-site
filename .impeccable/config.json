@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-30T04:26:14.494Z",
+        "reason": "Claude: static scan reads index.html without the Vite-imported CSS, so every role measures 16px; the rendered scan of localhost:5183 shows a 16px body against h2 of 32-68px and a hero up to 128px, and reports no flat-type-hierarchy"
+      }
+    ]
+  }
+}
