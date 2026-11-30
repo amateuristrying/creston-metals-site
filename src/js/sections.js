@@ -190,6 +190,45 @@ function initSequence(root, scene, { length }) {
     onUpdate: (self) => sync(self.progress),
     onRefresh: (self) => sync(self.progress),
   });
+  fillStatement(root, length);
+}
+
+/* The statement fills as the scene builds. It starts as steel outline; scroll
+   pours ink into it letter by letter, the ember phrase last, finishing as the
+   scene does. Same scroll range as the 3D, so reversing scroll drains it. */
+function fillStatement(root, length) {
+  const title = $('.seq__title', root);
+  const label = $('.seq__statement .label', root);
+  if (!title || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  SplitText.create(title, {
+    type: 'lines,words,chars',
+    linesClass: 'line',
+    wordsClass: 'word',
+    charsClass: 'char',
+    autoSplit: true,
+    onSplit(self) {
+      title.classList.add('is-filling');
+      const tl = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: {
+          trigger: root,
+          refreshPriority: root.id === 'build' ? 9 : 8,
+          start: 'top top',
+          end: () => `+=${window.innerHeight * (window.innerWidth < 760 ? length[1] : length[0])}`,
+          scrub: 0.6,
+          invalidateOnRefresh: true,
+        },
+      });
+      tl.fromTo(label, { opacity: 0.35 }, { opacity: 1, duration: 0.04 }, 0)
+        // each letter fills over a short span; the spans overlap so a soft edge travels through the text
+        .fromTo(self.chars, { '--fill': '0%' }, { '--fill': '100%', duration: 0.05, stagger: { amount: 0.72 } }, 0.03)
+        // as each word completes it settles a touch, like a part seating into place
+        .fromTo(self.words, { yPercent: 6 }, { yPercent: 0, duration: 0.05, ease: 'power2.out', stagger: { amount: 0.72 } }, 0.05)
+        .to({}, { duration: 0.01 }, 0.99);
+      return tl;
+    },
+  });
 }
 
 export function initBuild(scene) {

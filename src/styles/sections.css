@@ -411,6 +411,24 @@
   font-style: italic;
   color: var(--accent-em);
 }
+/* Scroll fill (set by JS; without it the statement is simply solid).
+   Each letter starts as a steel outline and fills to --fill. */
+@property --fill {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+.seq__title.is-filling {
+  filter: none;
+}
+.seq__title.is-filling .char {
+  color: color-mix(in srgb, var(--text) var(--fill), transparent);
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--text) 32%, transparent);
+}
+.seq__title.is-filling em .char {
+  color: color-mix(in srgb, var(--accent-em) var(--fill), transparent);
+  -webkit-text-stroke-color: color-mix(in srgb, var(--accent-em) 55%, transparent);
+}
 @media (max-width: 720px) {
   .seq__vignette {
     background:
