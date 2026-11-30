@@ -382,9 +382,15 @@
 }
 /* One statement over the 3D: the vision on the building, the mission on the car. */
 .seq__statement {
-  max-width: 19em;
+  width: min(100%, 21em);
+  min-width: 0;
+  margin-inline: auto;
   text-align: center;
-  font-size: clamp(1.75rem, 3.8vw, 4rem);
+  font-size: clamp(calc(1.75rem + 2px), calc(3.8vw + 2px), calc(4rem + 2px));
+}
+/* "INFRASTRUCTURE," is ~12.2em wide: tie size to the viewport so it fits one line down to 320px */
+@media (max-width: 520px) {
+  .seq__statement { font-size: 7vw; }
 }
 .seq__statement .label {
   justify-content: center;
