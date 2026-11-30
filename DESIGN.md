@@ -11,7 +11,7 @@ Tokens live in [`src/styles/tokens.css`](src/styles/tokens.css). Change a value 
 1. **Material honesty.** Surfaces look like what the company sells. Steel is cool and neutral, never blue. Gold is light, not paint — use it where something is hot, moving or important.
 2. **Weight, then air.** Heavy, wide, uppercase headlines sit in a lot of empty black. Density is reserved for specification data.
 3. **Everything responds.** Every scroll, hover and press produces motion. Motion always has mass: it eases out, it never bounces like plastic.
-4. **Spec-sheet precision.** Labels, numbers and grades are set in mono, small, tracked wide — the visual language of a mill test certificate.
+4. **Spec-sheet precision.** Numbers, grades and indices are set in mono, small, tracked wide — the visual language of a mill test certificate. Mono is for data, never for decoration.
 
 ---
 
@@ -61,30 +61,55 @@ The site has two themes, switched with the sun | moon control beside the logo. D
 
 ## 3. Typography
 
-| Family | Token | Role |
+**One sans, one mono.** Every word on the site is set in **Archivo** or **JetBrains Mono**. Archivo's width axis does the work a second family would: expanded for statements, semi-expanded for UI, normal for reading. No system fonts, no Helvetica.
+
+Why Archivo: it is a grotesque from the 19th-century American industrial tradition (the lettering of foundries, rail and freight). Its expanded cut reads like stamped plate, which suits steel. And its variable width lets one family carry every role.
+
+### Families
+
+| Family | Token | Use |
 |---|---|---|
-| **Archivo Variable** (wdth 62–125, wght 100–900) | `--font-display` | Headlines: width 118–125, weight 700–800, uppercase, tracking −0.02em, leading 0.92 |
-| **Archivo Variable** | `--font-body` | Body: width 100, weight 400, leading 1.55 |
-| **Helvetica** | `--font-emphasis` | Upright amber emphasis in headings, at the surrounding text size |
-| **JetBrains Mono Variable** | `--font-mono` | Labels, numbers, grades: 11px, uppercase, tracking 0.14em |
+| **Archivo Variable** (wdth 62–125, wght 100–900, upright + italic) | `--font-sans` (`--font-display`, `--font-body` alias it) | All headings, body and UI |
+| **JetBrains Mono Variable** | `--font-mono` | Data only: indices, counters, grades, spec keys, table heads, coordinates, captions |
 
-**Scale** (fluid, `clamp()`)
+Mono is never used for buttons, navigation or form labels. Those are UI and use Archivo semi-expanded.
 
-| Token | Range | Use |
-|---|---|---|
-| `--fs-hero` | 44 → 148px | Hero headline |
-| `--fs-h1` | 38 → 104px | Closing statement |
-| `--fs-h2` | 32 → 72px | Section headlines |
-| `--fs-h3` | 20 → 26px | Card and step titles |
-| `--fs-lead` | 17 → 21px | Intro paragraphs |
-| `--fs-body` | 15 → 17px | Body |
-| `--fs-label` | 11px | Mono labels |
+### Axes
 
-**The headline pattern.** Section headlines pair wide uppercase Archivo with upright Helvetica in amber for the emphasized phrase.
+| | Width `--wdth-*` | Weight `--fw-*` | Tracking `--track-*` | Leading `--lh-*` |
+|---|---|---|---|---|
+| display | 125% | 800 | −0.02em | 0.92 |
+| heading | 125% | 700–800 | −0.02em | 1.04 |
+| title | 112.5% (`ui`) | 700 | −0.01em | 1.2 |
+| ui | 112.5% | 600 | +0.06em, uppercase | 1 |
+| body / lead | 100% (`text`) | 400 | 0 | 1.6 / 1.45 |
+| label (mono) | — | 500 | +0.12em, uppercase | — |
 
-**The hero tagline** uses one face and one colour throughout.
+### Roles
 
-**Section labels** follow `(03) — What metal becomes`, in mono.
+| Role | Size token | Range | Set as | Where |
+|---|---|---|---|---|
+| Hero | `--fs-hero` | 28 → 128px | display | Home hero only |
+| Page title | `--fs-h1` | 40 → 96px | display | Catalogue, metal pages |
+| Section | `--fs-h2` | 32 → 68px | display | Section heads, footer CTA, quote page title |
+| Sub-section | `--fs-h3` | 24 → 36px | heading | Process steps, catalogue families, "How it's made" |
+| Title | `--fs-h4` | 19 → 21px | title, mixed case | Cards, table captions, form groups |
+| Lead | `--fs-lead` | 18 → 22px | body | Intros, step copy |
+| Body | `--fs-body` | 16 → 17px | body | Everything else. 16px is the floor. |
+| Small | `--fs-small` | 14px | body | Notes, helper text |
+| Label | `--fs-label` | 12px | mono or ui | Indices, spec keys, nav, buttons. 12px is the floor for text. |
+
+Classes `.h1`, `.h2`, `.type-display`, `.type-heading`, `.type-title`, `.type-ui` apply the roles. A bare `h3` is a title.
+
+### Emphasis
+
+The emphasised phrase in a headline keeps the line's own face, width, weight and case. It turns **italic** and takes `--accent-em`: `OUR METALS. *ONE DESK.*` Never a second family, never a case change.
+
+### Line breaks
+
+Headings use `text-wrap: balance` and paragraphs use `text-wrap: pretty`. Prose holds to 45–75 characters.
+
+**Section labels** read `(03) What metal becomes`: the number in mono and ember, the name in Archivo semi-expanded uppercase. No dashes or rules.
 
 ---
 
@@ -102,12 +127,12 @@ The site has two themes, switched with the sun | moon control beside the logo. D
 
 | Component | Notes |
 |---|---|
-| **Button — primary** | Ember fill, ink text, mono uppercase, chamfered top-right and bottom-left. Hover: a steel-white disc floods from the pointer's entry point; the button is magnetic. |
+| **Button — primary** | Ember fill, ink text, Archivo semi-expanded 600 uppercase, chamfered top-right and bottom-left. Hover: a steel-white disc floods from the pointer's entry point; the button is magnetic. |
 | **Button — ghost** | Hairline border, steel text. Hover floods ember. |
-| **Section label** | Mono, faint, with a 24px ember rule that draws in. |
+| **Section label** | `(03)` in ember mono, then the name in muted Archivo UI type. |
 | **Metal tile** | Chamfered periodic-table card: number, symbol, name, forms, grade. 3D tilt and a sheen that follows the pointer. |
 | **Row link** | Full-width list row. Hover wipes ember from the edge the pointer came in on. |
-| **Field** | Underline-only input, floating mono label, ember underline on focus. |
+| **Field** | Underline-only input, floating Archivo UI label, ember underline on focus. |
 | **HUD readout** | Mono key/value pairs beneath a six-stage process timeline, over the 3D background. |
 
 ---
@@ -150,4 +175,4 @@ Short. Declarative. Concrete nouns — *billets, bridges, weighment* — over ab
 
 - Files: `public/logo-mark.png` / `.webp` (transparent, for dark surfaces), `public/logo-mark-day.webp` (transparent, graphite steel, for light surfaces), `public/logo-full.webp` (original, on black), `public/favicon.png`.
 - The silver mark only ever on ink; the graphite mark only ever on paper. Clear space = half the mark's width on every side.
-- The wordmark is **CRESTON** in Archivo, width 125, weight 700, tracking 0.22em, with **METALS** beneath in mono.
+- The wordmark is **CRESTON** in Archivo, width 125, weight 700, tracking 0.22em, with **METALS** beneath in mono at 11px.

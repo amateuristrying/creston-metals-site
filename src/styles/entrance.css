@@ -81,8 +81,8 @@
   transform: translateX(12px);
   font-family: var(--font-display);
   font-size: 0.875rem;
-  font-weight: 750;
-  font-stretch: 125%;
+  font-weight: var(--fw-heading);
+  font-stretch: var(--wdth-display);
   text-transform: uppercase;
   letter-spacing: 0.2em;
   white-space: nowrap;
@@ -120,9 +120,10 @@
   padding: 10px 18px;
   font-size: 1rem;
   line-height: 1.2;
-  font-weight: 700;
+  font-stretch: var(--wdth-ui);
+  font-weight: var(--fw-heading);
   text-transform: uppercase;
-  letter-spacing: 0.015em;
+  letter-spacing: var(--track-ui);
   transition: color 0.2s;
 }
 

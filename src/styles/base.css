@@ -21,8 +21,10 @@ body {
   color: var(--text);
   font-family: var(--font-body);
   font-size: var(--fs-body);
-  font-stretch: 100%;
-  line-height: 1.55;
+  font-stretch: var(--wdth-text);
+  font-weight: var(--fw-body);
+  line-height: var(--lh-body);
+  font-synthesis: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -132,14 +134,21 @@ button {
 }
 
 /* ---------- type ---------- */
+/* Roles (see DESIGN.md §3). Every heading on every page is one of these.
+   display — wide uppercase statement (hero, page titles, section heads)
+   heading — wide uppercase sub-head (steps, process, menu)
+   title   — semi-expanded mixed case (card titles, table captions, columns)
+   ui      — semi-expanded uppercase (buttons, nav, form labels)
+   label   — mono, for data and indices only */
 .h1,
-.h2 {
+.h2,
+.type-display {
   font-family: var(--font-display);
-  font-stretch: 122%;
-  font-weight: 750;
+  font-stretch: var(--wdth-display);
+  font-weight: var(--fw-display);
   text-transform: uppercase;
-  letter-spacing: -0.022em;
-  line-height: 0.94;
+  letter-spacing: var(--track-display);
+  line-height: var(--lh-display);
   text-wrap: balance;
 }
 
@@ -151,50 +160,77 @@ button {
   font-size: var(--fs-h2);
 }
 
-h3 {
+h3,
+.type-title {
+  font-family: var(--font-sans);
+  font-stretch: var(--wdth-ui);
+  font-weight: var(--fw-heading);
+  font-size: var(--fs-h4);
+  letter-spacing: var(--track-heading);
+  line-height: var(--lh-title);
+  text-wrap: balance;
+}
+
+.type-heading {
   font-family: var(--font-display);
-  font-stretch: 115%;
-  font-weight: 650;
+  font-stretch: var(--wdth-display);
+  font-weight: var(--fw-heading);
   font-size: var(--fs-h3);
-  letter-spacing: -0.01em;
-  line-height: 1.1;
+  letter-spacing: var(--track-display);
+  line-height: var(--lh-heading);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.type-ui {
+  font-family: var(--font-sans);
+  font-stretch: var(--wdth-ui);
+  font-weight: var(--fw-ui);
+  letter-spacing: var(--track-ui);
+  text-transform: uppercase;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Emphasis: the same face, width, weight and case as the line around it,
+   turned italic and lit ember. Never a second family. */
+em {
+  font-style: italic;
 }
 
 .h1 em,
 .h2 em,
+.hero__title em,
 .about__text em,
 .quote-location h2 em,
 .site-footer__cta em {
-  font-family: var(--font-emphasis);
-  font-style: normal;
-  font-stretch: 100%;
-}
-
-.h1 em,
-.h2 em,
-.about__text em {
-  text-transform: none;
+  font-style: italic;
   color: var(--accent-em);
 }
 
+/* Section index: the number is data (mono, ember), the name is UI (Archivo). */
 .label {
   display: inline-flex;
-  align-items: center;
-  gap: 0.9rem;
-  font-family: var(--font-mono);
+  align-items: baseline;
+  gap: 0.75rem;
+  font-family: var(--font-sans);
+  font-stretch: var(--wdth-ui);
   font-size: var(--fs-label);
-  font-weight: 500;
-  letter-spacing: 0.16em;
+  font-weight: var(--fw-ui);
+  letter-spacing: var(--track-ui);
   text-transform: uppercase;
   color: var(--text-muted);
   margin-bottom: clamp(1.25rem, 2.4vw, 2.25rem);
 }
 
-.label::before {
-  content: '';
-  width: 28px;
-  height: 1px;
-  background: var(--accent);
+.label__no {
+  font-family: var(--font-mono);
+  font-weight: var(--fw-mono);
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
 }
 
 .sec-head {
@@ -301,11 +337,12 @@ h3 {
   display: inline-flex;
   align-items: center;
   gap: 0.9em;
-  padding: 1.05em 1.5em;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  padding: 1.1em 1.5em;
+  font-family: var(--font-sans);
+  font-stretch: var(--wdth-ui);
+  font-size: 0.8125rem;
+  font-weight: var(--fw-ui);
+  letter-spacing: var(--track-ui);
   text-transform: uppercase;
   line-height: 1;
   white-space: nowrap;
@@ -325,7 +362,7 @@ h3 {
 
 .btn--lg {
   padding: 1.35em 2em;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
 }
 
 .btn--primary {
@@ -577,8 +614,8 @@ h3 {
 .brand__word {
   display: grid;
   font-family: var(--font-display);
-  font-stretch: 125%;
-  font-weight: 700;
+  font-stretch: var(--wdth-display);
+  font-weight: var(--fw-heading);
   font-size: 0.95rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -586,21 +623,22 @@ h3 {
 }
 
 .brand__word small {
-  margin-top: 0.4em;
+  margin-top: 0.45em;
   font-family: var(--font-mono);
-  font-size: 0.56rem;
-  font-weight: 500;
-  letter-spacing: 0.46em;
+  font-size: 0.6875rem;
+  font-weight: var(--fw-mono);
+  letter-spacing: 0.36em;
   color: var(--accent);
 }
 
 .nav__links {
   display: flex;
   gap: clamp(1.25rem, 2.6vw, 2.75rem);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
+  font-family: var(--font-sans);
+  font-stretch: var(--wdth-ui);
+  font-size: 0.75rem;
+  font-weight: var(--fw-ui);
+  letter-spacing: var(--track-ui);
   text-transform: uppercase;
   color: var(--steel-300);
 }
@@ -693,26 +731,26 @@ h3 {
 
 .menu__no {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.14em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
   color: var(--accent);
 }
 
 .menu__txt {
   display: block;
   font-family: var(--font-display);
-  font-stretch: 122%;
-  font-weight: 750;
+  font-stretch: var(--wdth-display);
+  font-weight: var(--fw-display);
   font-size: clamp(1.9rem, 9.4vw, 3.6rem);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  line-height: var(--lh-heading);
+  letter-spacing: var(--track-display);
   text-transform: uppercase;
 }
 
 .menu__foot {
   font-family: var(--font-mono);
   font-size: var(--fs-label);
-  letter-spacing: 0.14em;
+  letter-spacing: var(--track-label);
   text-transform: uppercase;
   color: var(--text-faint);
   padding-top: 1.5rem;
