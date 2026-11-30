@@ -1,8 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
-import { BUILD_STEPS } from './build-scene.js';
-import { AUTO_STEPS, AUTO_PANELS } from './auto-scene.js';
 
 const $ = (selector, scope = document) => scope.querySelector(selector);
 const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
@@ -170,56 +168,15 @@ export function initAbout() {
   });
 }
 
-/* ---------- pinned 3D sequences (stockyard → skyline, coil → open road) ---------- */
-function initSequence(root, scene, { thresholds, read, estimate, pads, length }) {
-  const steps = $$('[data-step]', root);
-  const stages = $$('[data-stage]', root);
-  const readA = $('[data-hud-a]', root);
-  const readB = $('[data-hud-b]', root);
-  const bar = $('[data-hud-bar]', root);
-  const percent = $('[data-seq-percent]', root);
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const clamp = (v) => Math.max(0, Math.min(1, v));
-  let current = -1;
-
-  const update = (p, a, b) => {
-    let index = 0;
-    thresholds.forEach((threshold, i) => { if (p >= threshold) index = i; });
-    steps.forEach((step, i) => {
-      const start = thresholds[i];
-      const end = thresholds[i + 1] ?? 1;
-      // Both the text and geometry seek to this exact scroll position. No timed tweens.
-      const enter = i === 0 ? 1 : clamp((p - start + 0.015) / 0.03);
-      const leave = i === steps.length - 1 ? 1 : clamp((end - p + 0.015) / 0.03);
-      const opacity = reduced ? Number(i === index) : Math.min(enter, leave);
-      step.style.opacity = opacity;
-      step.style.visibility = opacity > 0 ? 'visible' : 'hidden';
-      step.style.transform = reduced ? 'none' : `translateY(${((leave - enter) * 24).toFixed(2)}px)`;
-      stages[i].style.setProperty('--stage-progress', clamp((p - start) / (end - start)));
-      if (index !== current) {
-        step.setAttribute('aria-hidden', String(i !== index));
-        stages[i].classList.toggle('is-complete', i < index);
-        if (i === index) stages[i].setAttribute('aria-current', 'step');
-        else stages[i].removeAttribute('aria-current');
-      }
-    });
-    current = index;
-    readA.textContent = pad(a, pads[0]);
-    readB.textContent = pad(b, pads[1]);
-    percent.textContent = `${Math.round(p * 100)}%`;
-    bar.style.transform = `scaleX(${p})`;
-  };
-
+/* ---------- pinned 3D sequences (building → vision, car → mission) ----------
+   The 3D plays behind a single statement. Scroll is the only timeline:
+   geometry seeks to the pinned scroll position and holds when scrolling stops. */
+function initSequence(root, scene, { length }) {
+  if (!root) return;
   if (scene) {
-    scene.onFrame((info) => update(info.p, ...read(info)));
     new IntersectionObserver(([entry]) => scene.setActive(entry.isIntersecting), { rootMargin: '20% 0px' }).observe(root);
   }
-
-  const sync = (p) => {
-    if (scene) scene.setProgress(p);
-    else update(p, ...estimate(p));
-  };
-  update(0, ...estimate(0));
+  const sync = (p) => scene?.setProgress(p);
   ScrollTrigger.create({
     trigger: root,
     pin: $('.seq__pin', root),
@@ -236,26 +193,11 @@ function initSequence(root, scene, { thresholds, read, estimate, pads, length })
 }
 
 export function initBuild(scene) {
-  initSequence($('#build'), scene, {
-    thresholds: BUILD_STEPS,
-    read: (info) => [info.placed, info.floor],
-    estimate: (p) => [Math.round(p * 560), Math.round(p * 14)],
-    pads: [3, 2],
-    length: [6, 5],
-  });
+  initSequence($('#build'), scene, { length: [6, 5] });
 }
 
 export function initDrive(scene) {
-  initSequence($('#drive'), scene, {
-    thresholds: AUTO_STEPS,
-    read: (info) => [info.panels, info.speed],
-    estimate: (p) => [
-      Math.round(Math.min(1, p / 0.66) * AUTO_PANELS),
-      Math.round(Math.min(1, Math.max(0, (p - 0.74) / 0.26)) * 96),
-    ],
-    pads: [2, 3],
-    length: [6.5, 5.5],
-  });
+  initSequence($('#drive'), scene, { length: [6.5, 5.5] });
 }
 
 /* ---------- industries ---------- */
