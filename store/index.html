@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en-IN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Creston Store — Inventory, accounted for by the tonne</title>
+    <meta name="description" content="Creston Store is inventory for businesses that buy, hold and sell stock: receipts, transfers and sales with HSN, GST and location on every movement. Web, tablet and phone." />
+    <meta name="theme-color" content="#f6f6f4" />
+    <link rel="icon" href="/favicon.png" />
+    <script>
+      try {
+        if (localStorage.getItem('creston-theme') === 'dark') delete document.documentElement.dataset.theme;
+      } catch {}
+    </script>
+    <script type="module" src="/src/store/landing.js"></script>
+  </head>
+  <body class="store-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="store-nav">
+      <div class="store-nav__start">
+        <a class="brand" href="/store/" aria-label="Creston Store — home">
+          <img class="mark--day" src="/logo-mark-day.webp" alt="" width="40" height="40" />
+          <img class="mark--night" src="/logo-mark.webp" alt="" width="40" height="40" />
+          <span class="brand__word">Creston<small>Store</small></span>
+        </a>
+      </div>
+      <div class="store-nav__end">
+        <a class="store-nav__link" href="/store/platform/" data-page-transition>How it's built</a>
+        <button class="theme-toggle" type="button" role="switch" aria-checked="true" aria-label="Light theme" data-theme-toggle>
+          <span class="theme-toggle__thumb" aria-hidden="true"></span>
+          <span class="theme-toggle__cell theme-toggle__cell--sun" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></svg>
+          </span>
+          <span class="theme-toggle__cell theme-toggle__cell--moon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z" /></svg>
+          </span>
+        </button>
+        <a class="btn btn--primary store-nav__try" href="/store/app/" data-page-transition data-magnetic="0.3" data-btn>
+          <span class="btn__fill"></span><span class="btn__label">Try now</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- the readout -->
+      <section class="sx-hero" aria-labelledby="hero-title">
+        <div class="sx-hero__glow" aria-hidden="true"></div>
+        <div class="readout readout--hero" data-readout data-value="124.5" role="img" aria-label="Weighbridge reading: 124.500 tonnes, stable">
+          <div class="readout__bar">
+            <span>Bridge 01 · Yard A</span>
+            <span class="readout__state" data-readout-state><span class="readout__lamp"></span><span data-readout-word>Weighing</span></span>
+          </div>
+          <div class="readout__body">
+            <div class="readout__figure" data-readout-figure aria-hidden="true">124.500</div>
+            <span class="readout__unit" aria-hidden="true">t</span>
+          </div>
+          <div class="readout__foot">
+            <span>Net · TMT bars Fe 500D · HSN 7214</span>
+            <span data-clock>Today</span>
+          </div>
+        </div>
+
+        <div class="sx-hero__copy">
+          <h1 class="sx-title" id="hero-title" data-title>Every tonne, <em>accounted for.</em></h1>
+          <div class="sx-hero__side">
+            <p class="sx-lede" data-fade>Inventory for businesses that buy, hold and sell stock. Every receipt, transfer and sale re-weighs what you hold, with its HSN code, GST and place on record.</p>
+            <div class="sx-actions" data-fade>
+              <a class="btn btn--primary btn--lg" href="/store/app/" data-page-transition data-magnetic data-btn>
+                <span class="btn__fill"></span><span class="btn__label">Try now</span><span class="btn__icon" aria-hidden="true">→</span>
+              </a>
+              <a class="sx-link" href="/store/platform/" data-page-transition>How it's built</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- re-weigh: received, moved, sold -->
+      <section class="sx-weigh" data-weigh aria-label="How stock changes">
+        <div class="sx-weigh__pin">
+          <div class="sx-weigh__grid">
+          <div class="sx-weigh__copy">
+            <ol class="sx-stages">
+              <li class="sx-stage" data-stage>
+                <h2 class="sx-stage__title">Received.</h2>
+                <p>A truck crosses the bridge. Its net weight joins your stock with the heat number, certificate and bay it went to.</p>
+              </li>
+              <li class="sx-stage" data-stage>
+                <h2 class="sx-stage__title">Moved.</h2>
+                <p>A transfer changes where stock is, never how much you hold. Both yards stay right.</p>
+              </li>
+              <li class="sx-stage" data-stage>
+                <h2 class="sx-stage__title">Sold.</h2>
+                <p>The invoice takes the weight out and splits the GST. In phase two, the e-way bill is drafted from the same record.</p>
+              </li>
+            </ol>
+
+            <div class="readout readout--compact" data-weigh-readout data-value="100" role="img" aria-label="Stock on hand">
+              <div class="readout__bar">
+                <span>On hand · all yards</span>
+                <span class="readout__state is-stable"><span class="readout__lamp"></span><span>Live</span></span>
+              </div>
+              <div class="readout__body">
+                <div class="readout__figure" data-readout-figure aria-hidden="true">100.000</div>
+                <span class="readout__unit" aria-hidden="true">t</span>
+              </div>
+              <div class="readout__foot readout__foot--split">
+                <span>Yard A <b data-yard="a">100.000</b></span>
+                <span>Yard B <b data-yard="b">0.000</b></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sx-printer" aria-label="Movement slips">
+            <div class="sx-printer__mouth" aria-hidden="true"></div>
+            <div class="sx-slips">
+              <article class="slip" data-slip>
+                <header class="slip__head"><span>Goods receipt</span><span>CS/GRN/26-27/0187</span></header>
+                <dl class="slip__rows">
+                  <div><dt>Item</dt><dd>TMT bars Fe 500D, 12 mm</dd></div>
+                  <div><dt>HSN</dt><dd data-scramble>7214</dd></div>
+                  <div><dt>GST</dt><dd>18%</dd></div>
+                  <div><dt>Heat no.</dt><dd data-scramble>H-24117</dd></div>
+                  <div><dt>To</dt><dd>Yard A · Bay 4</dd></div>
+                </dl>
+                <p class="slip__total"><span>Net weight</span><strong>+24.500 t</strong></p>
+              </article>
+              <article class="slip" data-slip>
+                <header class="slip__head"><span>Transfer</span><span>CS/TRF/26-27/0063</span></header>
+                <dl class="slip__rows">
+                  <div><dt>Item</dt><dd>HR coil, 2.5 mm</dd></div>
+                  <div><dt>HSN</dt><dd data-scramble>7208</dd></div>
+                  <div><dt>From</dt><dd>Yard A · Bay 2</dd></div>
+                  <div><dt>To</dt><dd>Yard B · Bay 1</dd></div>
+                </dl>
+                <p class="slip__total"><span>Weight moved</span><strong>8.200 t</strong></p>
+              </article>
+              <article class="slip" data-slip>
+                <header class="slip__head"><span>Tax invoice</span><span>CS/26-27/0142</span></header>
+                <dl class="slip__rows">
+                  <div><dt>Item</dt><dd>TMT bars Fe 500D, 12 mm</dd></div>
+                  <div><dt>HSN</dt><dd data-scramble>7214</dd></div>
+                  <div><dt>Taxable</dt><dd>₹6,60,000</dd></div>
+                  <div><dt>CGST 9%</dt><dd>₹59,400</dd></div>
+                  <div><dt>SGST 9%</dt><dd>₹59,400</dd></div>
+                  <div><dt>E-way bill</dt><dd data-scramble>3812 4410 9033</dd></div>
+                </dl>
+                <p class="slip__total"><span>Net weight</span><strong>−12.000 t</strong></p>
+              </article>
+            </div>
+            <p class="sx-printer__note">Sample documents</p>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Indian trade -->
+      <section class="sx-trade" aria-labelledby="trade-title">
+        <div class="sx-wrap">
+          <h2 class="sx-h2" id="trade-title" data-title>Built for Indian trade.</h2>
+          <div class="sx-trade__grid">
+            <table class="hsn" data-hsn>
+              <caption class="visually-hidden">Example items with their HSN codes and GST rates</caption>
+              <thead><tr><th scope="col">HSN</th><th scope="col">Item</th><th scope="col">GST</th><th scope="col">Held in</th></tr></thead>
+              <tbody>
+                <tr><td data-code>7214</td><th scope="row">TMT bars</th><td data-rate="18">18%</td><td>t · pcs</td></tr>
+                <tr><td data-code>7208</td><th scope="row">HR coils</th><td data-rate="18">18%</td><td>t · coils</td></tr>
+                <tr><td data-code>7207</td><th scope="row">Billets and blooms</th><td data-rate="18">18%</td><td>t</td></tr>
+                <tr><td data-code>7216</td><th scope="row">Structural sections</th><td data-rate="18">18%</td><td>t · m</td></tr>
+                <tr><td data-code>7403</td><th scope="row">Copper cathodes</th><td data-rate="18">18%</td><td>t</td></tr>
+                <tr><td data-code>7601</td><th scope="row">Aluminium ingots</th><td data-rate="18">18%</td><td>t</td></tr>
+              </tbody>
+            </table>
+            <ul class="sx-facts">
+              <li data-fact><strong>HSN on every item.</strong> Four or six digits on invoices depending on your turnover, eight for exports. The rule is a setting, so it changes when the law does.</li>
+              <li data-fact><strong>The right GST, worked out.</strong> CGST and SGST inside your state, IGST across states, read from the two addresses on the document.</li>
+              <li data-fact><strong>E-way bills and e-invoices, next.</strong> Planned for phase two: generated from the dispatch you already recorded, through a GST Suvidha Provider, with e-invoices reported to the Invoice Registration Portal.</li>
+            </ul>
+          </div>
+          <p class="sx-note">Rates shown are for illustration. Your chartered accountant confirms the rate for each item.</p>
+        </div>
+      </section>
+
+      <!-- every screen -->
+      <section class="sx-devices" data-devices aria-labelledby="devices-title">
+        <div class="sx-wrap">
+          <div class="sx-devices__head">
+            <h2 class="sx-h2" id="devices-title" data-title>Web. Tablet. Phone.</h2>
+            <p class="sx-body">One ledger on every screen. The web app comes first; in phase two, yard staff record receipts on a phone or tablet, keep working when the network drops, and it syncs when it returns.</p>
+          </div>
+          <svg class="devices" viewBox="0 0 1200 460" role="img" aria-label="The same Creston Store ledger on a laptop, a tablet and a phone, kept in sync">
+            <!-- laptop -->
+            <g class="dev dev--web">
+              <rect class="dev__frame" data-draw x="20" y="40" width="640" height="380" rx="10" />
+              <line class="dev__frame" data-draw x1="20" y1="76" x2="660" y2="76" />
+              <rect class="dev__ui" data-draw x="20" y="76" width="140" height="344" />
+              <g class="dev__rows" data-rows="web">
+                <g class="dev__row"><rect x="190" y="104" width="440" height="34" /><text x="204" y="126">TMT bar 12 mm</text><text x="430" y="126">H-24131</text><text class="q" x="618" y="126">+18.750</text></g>
+                <g class="dev__row"><rect x="190" y="150" width="440" height="34" /><text x="204" y="172">Copper cathode</text><text x="430" y="172">CU-2614</text><text class="q" x="618" y="172">+3.200</text></g>
+                <g class="dev__row"><rect x="190" y="196" width="440" height="34" /><text x="204" y="218">TMT bar 16 mm</text><text x="430" y="218">H-24109</text><text class="q" x="618" y="218">−9.400</text></g>
+                <g class="dev__row"><rect x="190" y="242" width="440" height="34" /><text x="204" y="264">Billet 125 mm</text><text x="430" y="264">B-5521</text><text class="q" x="618" y="264">12.000</text></g>
+                <g class="dev__row"><rect x="190" y="288" width="440" height="34" /><text x="204" y="310">TMT bar 12 mm</text><text x="430" y="310">H-24102</text><text class="q" x="618" y="310">−21.000</text></g>
+                <g class="dev__row"><rect x="190" y="334" width="440" height="34" /><text x="204" y="356">Tin ingot</text><text x="430" y="356">SN-0316</text><text class="q" x="618" y="356">−0.500</text></g>
+              </g>
+            </g>
+            <!-- tablet -->
+            <g class="dev dev--tab">
+              <rect class="dev__frame" data-draw x="720" y="60" width="250" height="340" rx="18" />
+              <rect class="dev__ui" data-draw x="736" y="76" width="40" height="308" />
+              <g class="dev__rows" data-rows="tab">
+                <g class="dev__row"><rect x="790" y="96" width="164" height="30" /><text x="800" y="115">TMT 12 mm</text><text class="q" x="946" y="115">+18.750</text></g>
+                <g class="dev__row"><rect x="790" y="138" width="164" height="30" /><text x="800" y="157">Copper</text><text class="q" x="946" y="157">+3.200</text></g>
+                <g class="dev__row"><rect x="790" y="180" width="164" height="30" /><text x="800" y="199">TMT 16 mm</text><text class="q" x="946" y="199">−9.400</text></g>
+                <g class="dev__row"><rect x="790" y="222" width="164" height="30" /><text x="800" y="241">Billet</text><text class="q" x="946" y="241">12.000</text></g>
+                <g class="dev__row"><rect x="790" y="264" width="164" height="30" /><text x="800" y="283">TMT 12 mm</text><text class="q" x="946" y="283">−21.000</text></g>
+              </g>
+            </g>
+            <!-- phone -->
+            <g class="dev dev--phone">
+              <rect class="dev__frame" data-draw x="1030" y="110" width="150" height="290" rx="22" />
+              <line class="dev__ui" data-draw x1="1030" y1="352" x2="1180" y2="352" />
+              <g class="dev__rows" data-rows="phone">
+                <g class="dev__row"><rect x="1046" y="136" width="118" height="30" /><text x="1054" y="155">TMT 12</text><text class="q" x="1157" y="155">+18.750</text></g>
+                <g class="dev__row"><rect x="1046" y="176" width="118" height="30" /><text x="1054" y="195">Copper</text><text class="q" x="1157" y="195">+3.200</text></g>
+                <g class="dev__row"><rect x="1046" y="216" width="118" height="30" /><text x="1054" y="235">TMT 16</text><text class="q" x="1157" y="235">−9.400</text></g>
+                <g class="dev__row"><rect x="1046" y="256" width="118" height="30" /><text x="1054" y="275">Billet</text><text class="q" x="1157" y="275">12.000</text></g>
+              </g>
+            </g>
+            <!-- sync line -->
+            <path class="sync__path" id="sync-path" d="M1105 420 C 1105 446, 845 446, 845 404 M845 404 C 845 446, 340 446, 340 424" />
+            <circle class="sync__dot" r="7" cx="1105" cy="420" />
+          </svg>
+          <p class="sx-devices__legend"><span>Web in the office</span><span>Tablet at the gate</span><span>Phone in the yard</span></p>
+        </div>
+      </section>
+
+      <!-- close -->
+      <section class="sx-close" aria-labelledby="close-title">
+        <div class="sx-wrap">
+          <h2 class="sx-h2 sx-h2--big" id="close-title" data-title>See it with <em>sample stock.</em></h2>
+          <div class="sx-actions">
+            <a class="btn btn--primary btn--lg" href="/store/app/" data-page-transition data-magnetic data-btn>
+              <span class="btn__fill"></span><span class="btn__label">Try now</span><span class="btn__icon" aria-hidden="true">→</span>
+            </a>
+            <a class="sx-link" href="/store/platform/" data-page-transition>How it's built</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="store-foot">
+      <div class="sx-wrap store-foot__inner">
+        <span>Creston Store is a product of <a href="/" data-page-transition>Creston Metals</a>.</span>
+        <span>Figures on this page are sample data.</span>
+        <span>© <span data-year>2026</span></span>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-IN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Creston Store — Demo</title>
+    <meta name="description" content="Try Creston Store with sample stock: overview, stock by batch and yard, the movement ledger, items with HSN codes, and recording receipts, transfers and sales." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#f6f6f4" />
+    <link rel="icon" href="/favicon.png" />
+    <script>
+      try {
+        if (localStorage.getItem('creston-theme') === 'dark') delete document.documentElement.dataset.theme;
+      } catch {}
+    </script>
+    <script type="module" src="/src/store/app.js"></script>
+  </head>
+  <body class="app">
+    <a class="skip-link" href="#view">Skip to content</a>
+
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-overview" viewBox="0 0 24 24"><path d="M4 15a8 8 0 1 1 16 0" /><path d="M12 15l4-5" /><path d="M3 19h18" /></symbol>
+        <symbol id="i-stock" viewBox="0 0 24 24"><path d="M3 20h18" /><rect x="4" y="13" width="7" height="7" /><rect x="13" y="13" width="7" height="7" /><rect x="8.5" y="6" width="7" height="7" /></symbol>
+        <symbol id="i-ledger" viewBox="0 0 24 24"><path d="M5 8h12l-3-3" /><path d="M19 16H7l3 3" /></symbol>
+        <symbol id="i-items" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8L3 12Z" /><circle cx="7.5" cy="8.5" r="1.4" /></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></symbol>
+        <symbol id="i-exit" viewBox="0 0 24 24"><path d="M14 4h6v16h-6" /><path d="M10 8l-4 4 4 4" /><path d="M6 12h10" /></symbol>
+        <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7" /><path d="M4 4v4h4" /></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z" /></symbol>
+      </defs>
+    </svg>
+
+    <aside class="rail" aria-label="Creston Store">
+      <a class="rail__brand" href="/store/" aria-label="Creston Store — back to overview page" data-page-transition>
+        <img class="mark--day" src="/logo-mark-day.webp" alt="" width="34" height="34" />
+        <img class="mark--night" src="/logo-mark.webp" alt="" width="34" height="34" />
+        <span class="rail__word">Creston<small>Store</small></span>
+      </a>
+
+      <button class="rail__record" type="button" data-record>
+        <svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg><span>Record movement</span>
+      </button>
+
+      <nav class="rail__nav" aria-label="Views">
+        <a href="#overview" data-nav="overview"><svg class="icon" aria-hidden="true"><use href="#i-overview" /></svg><span>Overview</span></a>
+        <a href="#stock" data-nav="stock"><svg class="icon" aria-hidden="true"><use href="#i-stock" /></svg><span>Stock</span></a>
+        <a href="#movements" data-nav="movements"><svg class="icon" aria-hidden="true"><use href="#i-ledger" /></svg><span>Movements</span></a>
+        <a href="#items" data-nav="items"><svg class="icon" aria-hidden="true"><use href="#i-items" /></svg><span>Items</span></a>
+      </nav>
+
+      <div class="rail__foot">
+        <div class="rail__company">
+          <span class="rail__company-name">Creston Metals</span>
+          <span class="rail__company-meta">Sample data · GSTIN masked</span>
+        </div>
+        <button class="rail__tool" type="button" data-reset title="Reset sample data"><svg class="icon" aria-hidden="true"><use href="#i-reset" /></svg><span>Reset sample data</span></button>
+        <a class="rail__tool" href="/store/" data-page-transition title="Leave the demo"><svg class="icon" aria-hidden="true"><use href="#i-exit" /></svg><span>Leave the demo</span></a>
+      </div>
+    </aside>
+
+    <header class="top">
+      <div class="top__title">
+        <a class="top__brand" href="/store/" aria-label="Creston Store" data-page-transition>
+          <img class="mark--day" src="/logo-mark-day.webp" alt="" width="30" height="30" />
+          <img class="mark--night" src="/logo-mark.webp" alt="" width="30" height="30" />
+        </a>
+        <h1 class="top__h1" data-title>Overview</h1>
+      </div>
+      <div class="top__end">
+        <span class="top__badge">Sample<span class="top__badge-more"> data</span></span>
+        <button class="top__icon" type="button" data-theme-button aria-label="Switch to dark theme">
+          <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun" /></svg>
+          <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon" /></svg>
+        </button>
+        <span class="top__avatar" aria-label="Signed in as K. Shah, sales">KS</span>
+      </div>
+    </header>
+
+    <main class="view" id="view" tabindex="-1" aria-live="polite"></main>
+
+    <nav class="tabs" aria-label="Views">
+      <a href="#overview" data-nav="overview"><svg class="icon" aria-hidden="true"><use href="#i-overview" /></svg><span>Overview</span></a>
+      <a href="#stock" data-nav="stock"><svg class="icon" aria-hidden="true"><use href="#i-stock" /></svg><span>Stock</span></a>
+      <button class="tabs__record" type="button" data-record aria-label="Record movement"><svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg></button>
+      <a href="#movements" data-nav="movements"><svg class="icon" aria-hidden="true"><use href="#i-ledger" /></svg><span>Ledger</span></a>
+      <a href="#items" data-nav="items"><svg class="icon" aria-hidden="true"><use href="#i-items" /></svg><span>Items</span></a>
+    </nav>
+
+    <dialog class="sheet" data-sheet aria-labelledby="sheet-title">
+      <form class="sheet__form" method="dialog" data-form novalidate>
+        <header class="sheet__head">
+          <h2 id="sheet-title">Record movement</h2>
+          <button class="top__icon" type="button" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close" /></svg></button>
+        </header>
+
+        <fieldset class="seg" data-type-field>
+          <legend class="visually-hidden">Movement type</legend>
+          <label><input type="radio" name="type" value="receipt" checked /><span>Receipt</span></label>
+          <label><input type="radio" name="type" value="transfer" /><span>Transfer</span></label>
+          <label><input type="radio" name="type" value="sale" /><span>Sale</span></label>
+        </fieldset>
+
+        <div class="sheet__body" data-fields></div>
+
+        <div class="sheet__summary" data-summary aria-live="polite"></div>
+        <p class="sheet__error" data-error role="alert"></p>
+
+        <footer class="sheet__foot">
+          <button class="btn btn--ghost" type="button" data-close data-btn><span class="btn__fill"></span><span class="btn__label">Cancel</span></button>
+          <button class="btn btn--primary" type="submit" data-btn><span class="btn__fill"></span><span class="btn__label" data-submit-label>Record receipt</span></button>
+        </footer>
+      </form>
+    </dialog>
+
+    <div class="toast" data-toast role="status" aria-live="polite"></div>
+  </body>
+</html>

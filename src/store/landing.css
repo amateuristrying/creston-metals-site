@@ -1,0 +1,524 @@
+/* ------------------------------------------------------------------
+   Creston Store — landing page
+------------------------------------------------------------------- */
+
+/* the hero glow is wider than the screen; it must never widen the page */
+.store-page main {
+  overflow-x: clip;
+}
+
+/* ---------- hero: the readout ---------- */
+.sx-hero {
+  position: relative;
+  min-height: 100svh;
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
+  padding-block: calc(var(--store-nav-h) + clamp(20px, 4vh, 48px)) clamp(32px, 6vh, 72px);
+  display: grid;
+  align-content: center;
+  gap: clamp(28px, 5vh, 60px);
+}
+
+.sx-hero__glow {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 38%;
+  width: min(120vw, 1500px);
+  aspect-ratio: 2.4;
+  transform: translate(-50%, -50%);
+  background: var(--glow-gold);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.sx-hero__copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(24px, 4vw, 80px);
+}
+
+.sx-title {
+  font-family: var(--font-display);
+  font-stretch: var(--wdth-display);
+  font-weight: var(--fw-display);
+  font-size: clamp(2.25rem, 4.4vw, 4.75rem);
+  line-height: var(--lh-display);
+  letter-spacing: var(--track-display);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.sx-hero__side {
+  display: grid;
+  gap: clamp(20px, 3vh, 32px);
+  padding-bottom: 0.4rem;
+}
+
+.sx-lede {
+  max-width: 44ch;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+
+@media (max-width: 860px) {
+  .sx-hero__copy {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- re-weigh: pinned ---------- */
+/* GSAP pins this full-width wrapper; the layout lives on the grid inside */
+.sx-weigh__pin {
+  display: flex;
+  justify-content: center;
+  min-height: 100svh;
+}
+
+.sx-weigh__grid {
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
+  padding-block: calc(var(--store-nav-h) + 24px) 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 96px);
+}
+
+.sx-weigh__copy {
+  display: grid;
+  gap: clamp(28px, 5vh, 56px);
+}
+
+.sx-stages {
+  display: grid;
+}
+
+.sx-stage {
+  grid-area: 1 / 1;
+}
+
+.sx-stage + .sx-stage {
+  visibility: hidden;
+}
+
+.sx-stage__title {
+  font-family: var(--font-display);
+  font-stretch: var(--wdth-display);
+  font-weight: var(--fw-display);
+  font-size: clamp(2.5rem, 5.6vw, 6rem);
+  line-height: 0.9;
+  letter-spacing: var(--track-display);
+  text-transform: uppercase;
+}
+
+.sx-stage__title .char {
+  will-change: transform;
+}
+
+.sx-stage p {
+  max-width: 40ch;
+  margin-top: clamp(14px, 2vh, 22px);
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  color: var(--text-muted);
+}
+
+/* the printer */
+.sx-printer {
+  position: relative;
+  align-self: stretch;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: min(76svh, 680px);
+}
+
+.sx-printer__mouth {
+  position: relative;
+  z-index: 2;
+  height: 16px;
+  margin-inline: -10px;
+  background: var(--bezel);
+  border: 1px solid var(--line-strong);
+  box-shadow: inset 0 -5px 0 var(--ink-950);
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+
+.sx-slips {
+  position: relative;
+  overflow: hidden;
+}
+
+.slip {
+  position: absolute;
+  inset: 0 0 auto;
+  padding: clamp(18px, 2vw, 26px) clamp(18px, 2vw, 28px) clamp(26px, 2.6vw, 34px);
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-top: 0;
+  font-family: var(--font-mono);
+  font-size: var(--ui-sm);
+  font-variant-numeric: tabular-nums;
+  /* torn bottom edge */
+  --tooth: 10px;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--tooth) 100%;
+}
+
+.slip__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.9rem;
+  margin-bottom: 0.9rem;
+  border-bottom: 1px dashed var(--line-strong);
+  font-size: var(--ui-xs);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.slip__head span:first-child {
+  color: var(--accent);
+}
+
+.slip__rows {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.slip__rows div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.slip__rows dt {
+  color: var(--text-muted);
+}
+
+.slip__rows dd {
+  text-align: right;
+  color: var(--text);
+}
+
+.slip__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--line-strong);
+  color: var(--text-muted);
+}
+
+.slip__total strong {
+  font-size: var(--ui-lg);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.sx-printer__note {
+  padding-top: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+@media (max-width: 860px) {
+  .sx-weigh__grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100svh;
+    gap: 16px;
+    padding-block: calc(var(--store-nav-h) + 12px) 16px;
+  }
+
+  .sx-stage__title {
+    font-size: clamp(2.25rem, 11vw, 4rem);
+  }
+
+  .sx-stage p {
+    font-size: 1rem;
+    margin-top: 8px;
+  }
+
+  .sx-weigh__copy {
+    gap: 16px;
+  }
+
+  .readout--compact .readout__figure {
+    font-size: clamp(2.25rem, 11vw, 3.5rem);
+  }
+
+  .sx-printer {
+    min-height: 0;
+  }
+
+  .slip {
+    font-size: var(--ui-xs);
+    padding: 14px 16px 22px;
+  }
+
+  .slip__head,
+  .slip__total {
+    padding-block: 0.6rem;
+    margin-block: 0.6rem;
+  }
+
+  .slip__total strong {
+    font-size: var(--ui-md);
+  }
+
+  .slip__rows {
+    gap: 0.35rem;
+  }
+}
+
+/* without motion the three slips simply sit side by side */
+.sx-weigh.is-static .sx-weigh__pin,
+.sx-weigh.is-static .sx-weigh__grid {
+  min-height: 0;
+}
+
+.sx-weigh.is-static .sx-stage + .sx-stage {
+  visibility: visible;
+}
+
+.sx-weigh.is-static .sx-stages {
+  gap: 2rem;
+}
+
+.sx-weigh.is-static .sx-stage {
+  grid-area: auto;
+}
+
+.sx-weigh.is-static .sx-slips {
+  display: grid;
+  gap: 1rem;
+  overflow: visible;
+}
+
+.sx-weigh.is-static .slip {
+  position: relative;
+}
+
+/* ---------- Indian trade ---------- */
+.sx-trade,
+.sx-devices,
+.sx-close {
+  padding-block: var(--section);
+}
+
+.sx-trade__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 112px);
+  margin-top: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.hsn {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.hsn th,
+.hsn td {
+  padding: 1rem 0.75rem 1rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: baseline;
+}
+
+.hsn thead th {
+  font-family: var(--font-mono);
+  font-weight: var(--fw-mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--text-faint);
+  border-bottom-color: var(--line-strong);
+}
+
+.hsn [data-code] {
+  width: 5.5rem;
+  font-family: var(--font-mono);
+  font-weight: var(--fw-mono);
+  font-size: 1.25rem;
+  color: var(--accent);
+}
+
+.hsn tbody th {
+  font-stretch: var(--wdth-ui);
+  font-weight: var(--fw-ui);
+}
+
+.hsn td:nth-child(3),
+.hsn td:nth-child(4) {
+  font-family: var(--font-mono);
+  font-size: var(--ui-sm);
+  color: var(--text-muted);
+}
+
+.sx-facts {
+  display: grid;
+  gap: clamp(24px, 3vw, 40px);
+}
+
+.sx-facts li {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line-strong);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-muted);
+}
+
+.sx-facts strong {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-stretch: var(--wdth-ui);
+  font-weight: var(--fw-heading);
+  font-size: var(--fs-h4);
+  color: var(--text);
+}
+
+.sx-note {
+  margin-top: 1.5rem;
+  font-size: var(--fs-small);
+  color: var(--text-faint);
+}
+
+@media (max-width: 860px) {
+  .sx-trade__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- every screen ---------- */
+.sx-devices__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(20px, 4vw, 80px);
+  margin-bottom: clamp(32px, 5vw, 72px);
+}
+
+.devices {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.dev__frame,
+.dev__ui {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.dev__ui {
+  stroke: var(--line-strong);
+}
+
+.dev__row rect {
+  fill: color-mix(in srgb, var(--text) 4%, transparent);
+  stroke: var(--line);
+}
+
+.dev__row text {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  fill: var(--text-muted);
+  transition: fill 0.3s;
+}
+
+.dev--tab .dev__row text {
+  font-size: 11.5px;
+}
+
+.dev--phone .dev__row text {
+  font-size: 10.5px;
+}
+
+.dev__row text.q {
+  text-anchor: end;
+  fill: var(--text);
+}
+
+.dev__row rect {
+  transition: fill 0.3s;
+}
+
+.dev__row.is-synced rect {
+  fill: var(--accent-soft);
+}
+
+.dev__row.is-new rect {
+  fill: var(--accent-fill);
+}
+
+.dev__row.is-new text {
+  fill: var(--on-accent);
+}
+
+.sync__path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 6;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.sync__dot {
+  fill: var(--accent-fill);
+  filter: drop-shadow(0 0 8px var(--gold-400));
+}
+
+.sx-devices__legend {
+  display: grid;
+  grid-template-columns: 680fr 290fr 230fr;
+  margin-top: 1rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.sx-devices__legend span:nth-child(2) {
+  padding-left: 3.5%;
+}
+
+.sx-devices__legend span:nth-child(3) {
+  padding-left: 12%;
+}
+
+@media (max-width: 860px) {
+  .sx-devices__head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sx-devices__legend {
+    display: none;
+  }
+}
+
+/* ---------- close ---------- */
+.sx-close {
+  border-top: 1px solid var(--line);
+}
+
+.sx-h2--big {
+  font-size: var(--fs-h1);
+  max-width: 14em;
+  margin-bottom: clamp(28px, 4vw, 48px);
+}

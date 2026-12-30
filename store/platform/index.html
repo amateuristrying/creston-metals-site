@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en-IN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How Creston Store is built — AWS, HSN and GST, and where the data lives</title>
+    <meta name="description" content="How Creston Store is built: the stock ledger, HSN and GST in the data model, PostgreSQL on AWS instead of SQLite, the web, tablet and phone apps, and the order it ships in." />
+    <meta name="theme-color" content="#f6f6f4" />
+    <link rel="icon" href="/favicon.png" />
+    <script>
+      try {
+        if (localStorage.getItem('creston-theme') === 'dark') delete document.documentElement.dataset.theme;
+      } catch {}
+    </script>
+    <script type="module" src="/src/store/platform.js"></script>
+  </head>
+  <body class="store-page platform-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="store-nav">
+      <div class="store-nav__start">
+        <a class="brand" href="/store/" aria-label="Creston Store — home" data-page-transition>
+          <img class="mark--day" src="/logo-mark-day.webp" alt="" width="40" height="40" />
+          <img class="mark--night" src="/logo-mark.webp" alt="" width="40" height="40" />
+          <span class="brand__word">Creston<small>Store</small></span>
+        </a>
+      </div>
+      <div class="store-nav__end">
+        <a class="store-nav__link" href="/store/" data-page-transition>Overview</a>
+        <button class="theme-toggle" type="button" role="switch" aria-checked="true" aria-label="Light theme" data-theme-toggle>
+          <span class="theme-toggle__thumb" aria-hidden="true"></span>
+          <span class="theme-toggle__cell theme-toggle__cell--sun" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></svg>
+          </span>
+          <span class="theme-toggle__cell theme-toggle__cell--moon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z" /></svg>
+          </span>
+        </button>
+        <a class="btn btn--primary store-nav__try" href="/store/app/" data-page-transition data-btn>
+          <span class="btn__fill"></span><span class="btn__label">Try now</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="main" class="pf">
+      <header class="pf-head sx-wrap">
+        <h1 class="pf-title" data-title>How Creston Store is built.</h1>
+        <p class="pf-lede" data-fade>Creston Metals is starting to buy and sell, so it needs to know what it holds, where, and what it is worth, in records that match its GST returns. This page sets out what Creston Store records, where the data lives, what runs on AWS, and the order it ships in. Other businesses can use the same system; that comes after Creston is running on it.</p>
+      </header>
+
+      <div class="pf-layout sx-wrap">
+        <nav class="pf-toc" aria-label="On this page">
+          <ol>
+            <li><a href="#needs">What Creston needs first</a></li>
+            <li><a href="#records">What every record carries</a></li>
+            <li><a href="#data">Where the data lives</a></li>
+            <li><a href="#aws">What runs on AWS</a></li>
+            <li><a href="#apps">Web, tablet and phone</a></li>
+            <li><a href="#companies">Many companies, one system</a></li>
+            <li><a href="#security">Security and records</a></li>
+            <li><a href="#order">The order it ships in</a></li>
+          </ol>
+          <span class="pf-toc__progress" aria-hidden="true"><span></span></span>
+        </nav>
+
+        <article class="pf-body">
+          <!-- 1 -->
+          <section class="pf-sec" id="needs" aria-labelledby="needs-title">
+            <h2 class="pf-h2" id="needs-title">What Creston needs first</h2>
+            <p>Before anything else, Creston Store has to answer four questions without a phone call:</p>
+            <ul class="pf-list">
+              <li><strong>What do we hold?</strong> By item, grade and size, in tonnes, with pieces where they matter.</li>
+              <li><strong>Where is it?</strong> By yard, bay and batch, down to the heat number.</li>
+              <li><strong>What is it worth?</strong> At what it cost us, using weighted average cost.</li>
+              <li><strong>Is it free to sell?</strong> On hand, less what is already promised to a customer.</li>
+            </ul>
+            <p>So the first version covers the work Creston does every day: buying from mills and stockists, receiving material over the weighbridge, moving it between yards, selling it on a GST invoice and dispatching it with an e-way bill.</p>
+          </section>
+
+          <!-- 2 -->
+          <section class="pf-sec" id="records" aria-labelledby="records-title">
+            <h2 class="pf-h2" id="records-title">What every record carries</h2>
+            <p>Tax data lives on the item and the movement, not only on the invoice. That way stock and GST never disagree, because they come from the same rows.</p>
+
+            <h3 class="pf-h3">An item</h3>
+            <dl class="pf-record" data-rows>
+              <div><dt>Item</dt><dd>TMT bar Fe 500D, 12 mm</dd></div>
+              <div><dt>HSN code</dt><dd class="mono">7214</dd></div>
+              <div><dt>GST rate</dt><dd class="mono">18%</dd></div>
+              <div><dt>Base unit</dt><dd>kilogram</dd></div>
+              <div><dt>Also counted in</dt><dd>pieces: 1 bar of 12 m ≈ 10.67 kg (theoretical weight d² ÷ 162 kg per metre)</dd></div>
+              <div><dt>Reorder level</dt><dd class="mono">20.000 t</dd></div>
+            </dl>
+
+            <h3 class="pf-h3">A batch</h3>
+            <p>Each receipt creates a batch with its heat number, mill, the mill test certificate as a PDF, and the bay it went to. Selling from a batch keeps the certificate attached all the way to the customer.</p>
+
+            <h3 class="pf-h3">A movement</h3>
+            <div class="pf-table-wrap">
+              <table class="pf-table" data-rows>
+                <thead><tr><th scope="col">Movement</th><th scope="col">Document</th><th scope="col">Stock</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Receipt</th><td>Goods received note, against a purchase order and weighbridge slip</td><td>Adds to a yard</td></tr>
+                  <tr><th scope="row">Transfer</th><td>Delivery challan between yards under the same GSTIN, with an e-way bill when the goods travel by road. A transfer to the company's branch in another state is a supply and needs a tax invoice.</td><td>Moves between yards; total unchanged</td></tr>
+                  <tr><th scope="row">Sale</th><td>Tax invoice, delivery challan, e-way bill, e-invoice where it applies</td><td>Takes out of a yard</td></tr>
+                  <tr><th scope="row">Adjustment</th><td>Stock count with a reason, approved by an owner</td><td>Corrects a yard</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="pf-h3">The tax rules it applies</h3>
+            <ul class="pf-list">
+              <li><strong>HSN length.</strong> Invoices carry a 4- or 6-digit HSN code depending on the seller's turnover, and 8 digits for exports. Creston Store keeps the full code on the item and prints the length each company's setting asks for.</li>
+              <li><strong>Which GST.</strong> If the seller and the place of supply are in the same state, the invoice splits into CGST and SGST; across states it is IGST. The rule reads the two addresses on the document, so nobody picks it by hand.</li>
+              <li><strong>E-way bills and e-invoices.</strong> Planned for phase two. Both are generated from the dispatch record through a GST Suvidha Provider's API: the e-way bill on the e-way bill system, and the e-invoice reported to the Invoice Registration Portal, which returns its IRN and QR code. The provider is not chosen yet.</li>
+              <li><strong>Thresholds are settings.</strong> The value above which an e-way bill is needed, the turnover above which e-invoicing applies, and every rate are stored as settings, not written into code, and confirmed with the company's chartered accountant. When the law changes, a setting changes.</li>
+            </ul>
+          </section>
+
+          <!-- 3 -->
+          <section class="pf-sec" id="data" aria-labelledby="data-title">
+            <h2 class="pf-h2" id="data-title">Where the data lives</h2>
+            <p class="pf-answer"><strong>Short answer:</strong> PostgreSQL on AWS is the system of record. SQLite is used too, but only on phones and tablets, as an offline copy that syncs back.</p>
+            <p>SQLite is an excellent database. It is a single file that one program opens directly, which makes it ideal inside an app on one device. Inventory for a company is a different job: several people in the office, at the gate and in the yard write to the same stock at the same moment, and two of them must never sell the same coil. That needs one shared database server that enforces the rules for everyone.</p>
+
+            <div class="pf-table-wrap">
+              <table class="pf-table pf-compare" data-rows>
+                <caption class="visually-hidden">SQLite, PostgreSQL and DynamoDB compared for Creston Store</caption>
+                <thead>
+                  <tr><th scope="col">What inventory needs</th><th scope="col">SQLite</th><th scope="col">PostgreSQL (Amazon RDS)</th><th scope="col">DynamoDB</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Many people writing at once, from many places</th><td>One writer at a time, on one machine</td><td class="is-pick">Yes, with row locks</td><td>Yes</td></tr>
+                  <tr><th scope="row">Stock can never go below zero</th><td>Possible on one device</td><td class="is-pick">Enforced in a transaction, for everyone</td><td>Needs careful conditional writes</td></tr>
+                  <tr><th scope="row">Keeps each company's data apart</th><td>A file per company</td><td class="is-pick">Row-level security, inside the database</td><td>IAM conditions on the partition key</td></tr>
+                  <tr><th scope="row">Reports across items, batches, yards and invoices</th><td>Yes, on one device</td><td class="is-pick">Yes, with joins and views</td><td>Hard; data must be shaped per query</td></tr>
+                  <tr><th scope="row">Restore to any minute after a mistake</th><td>Copy the file yourself</td><td class="is-pick">Point-in-time recovery, managed</td><td>Point-in-time recovery, managed</td></tr>
+                  <tr><th scope="row">Works with no network in the yard</th><td class="is-pick">Yes</td><td>No</td><td>No</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>So each database does the job it is best at. PostgreSQL holds the truth. SQLite on each phone and tablet holds a working copy and a queue of movements recorded offline, which go to the server when the network returns.</p>
+
+            <h3 class="pf-h3">Stock is a ledger</h3>
+            <p>Nobody types in a stock figure. Every receipt, transfer, sale and adjustment is a row in an append-only movements table, and stock on hand is their sum. A balance table keeps that sum ready for fast reads and is updated in the same transaction as the movement, with a check that it never drops below zero. Selling locks the balance row for that batch and yard, so two people selling the last coil at the same moment cannot both succeed. Mistakes are reversed with a new movement, never by editing an old one, so the history is always complete.</p>
+          </section>
+
+          <!-- 4 -->
+          <section class="pf-sec" id="aws" aria-labelledby="aws-title">
+            <h2 class="pf-h2" id="aws-title">What runs on AWS</h2>
+            <p>The API, database, queues and documents run in the Mumbai region (ap-south-1), so the data stays in India and the apps respond quickly. Backups are copied to the Hyderabad region (ap-south-2). CloudFront, AWS WAF and Route 53 are global services that sit in front, at edge locations including Indian cities.</p>
+
+            <figure class="pf-diagram">
+              <svg viewBox="0 0 1000 640" role="img" aria-labelledby="arch-title arch-desc" data-diagram>
+                <title id="arch-title">Creston Store architecture on AWS</title>
+                <desc id="arch-desc">Web, tablet and phone apps reach CloudFront with AWS WAF and sign in with Amazon Cognito. CloudFront serves the web app from S3 and forwards API calls through a load balancer to the API on ECS Fargate. The API writes to PostgreSQL on Amazon RDS and to S3 for documents, and queues work in SQS for background workers, which call the GST Suvidha Provider and send email through SES. CloudWatch, CloudTrail, AWS Backup, KMS and Secrets Manager cover the whole system.</desc>
+                <defs>
+                  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="arch__head" /></marker>
+                </defs>
+                <g class="arch__links">
+                  <path data-link d="M250 92 V150" marker-end="url(#arrow)" />
+                  <path data-link d="M680 92 V121 H340 V150" marker-end="url(#arrow)" />
+                  <path data-link d="M850 92 V150" marker-end="url(#arrow)" />
+                  <path data-link d="M180 222 V270" marker-end="url(#arrow)" />
+                  <path data-link d="M330 222 V270" marker-end="url(#arrow)" />
+                  <path data-link d="M500 306 V350" marker-end="url(#arrow)" />
+                  <path data-link d="M420 418 V470" marker-end="url(#arrow)" />
+                  <path data-link d="M580 418 V470" marker-end="url(#arrow)" />
+                  <path data-link d="M720 384 H820 V470" marker-end="url(#arrow)" />
+                </g>
+                <g class="arch__nodes">
+                  <g data-node><rect x="100" y="36" width="300" height="56" /><text x="250" y="62">Web app</text><text class="sub" x="250" y="80">office · React</text></g>
+                  <g data-node><rect x="600" y="36" width="300" height="56" /><text x="750" y="62">Phone and tablet app</text><text class="sub" x="750" y="80">yard · React Native · SQLite offline</text></g>
+                  <g data-node><rect x="100" y="150" width="300" height="72" class="is-edge" /><text x="250" y="180">CloudFront + AWS WAF</text><text class="sub" x="250" y="200">one address, filters attacks</text></g>
+                  <g data-node><rect x="600" y="150" width="300" height="72" /><text x="750" y="180">Amazon Cognito</text><text class="sub" x="750" y="200">sign-in, MFA, roles</text></g>
+                  <g data-node><rect x="100" y="270" width="160" height="56" /><text x="180" y="296">S3</text><text class="sub" x="180" y="314">web app files</text></g>
+                  <g data-node><rect x="280" y="270" width="440" height="36" /><text x="500" y="293">Application Load Balancer</text></g>
+                  <g data-node><rect x="280" y="350" width="440" height="68" class="is-core" /><text x="500" y="380">API and workers on ECS Fargate</text><text class="sub" x="500" y="400">Node.js · TypeScript · containers</text></g>
+                  <g data-node><rect x="300" y="470" width="240" height="72" class="is-core" /><text x="420" y="500">PostgreSQL on RDS</text><text class="sub" x="420" y="520">Multi-AZ · the system of record</text></g>
+                  <g data-node><rect x="560" y="470" width="160" height="72" /><text x="640" y="500">S3</text><text class="sub" x="640" y="520">certificates, invoices</text></g>
+                  <g data-node><rect x="740" y="470" width="160" height="36" /><text x="820" y="493">SQS · EventBridge</text></g>
+                  <g data-node><rect x="740" y="506" width="160" height="36" class="is-ext" /><text x="820" y="529">→ GSP · SES</text></g>
+                  <g data-node><rect x="100" y="580" width="800" height="40" class="is-band" /><text x="500" y="605">CloudWatch · CloudTrail · AWS Backup · KMS · Secrets Manager</text></g>
+                </g>
+              </svg>
+              <figcaption>Requests come in at the top; the database and documents sit at the bottom. Both apps sign in with Cognito, and the band underneath covers everything.</figcaption>
+            </figure>
+
+            <div class="pf-table-wrap">
+              <table class="pf-table pf-services" data-rows>
+                <thead><tr><th scope="col">Service</th><th scope="col">Its job in Creston Store</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Route 53, CloudFront, AWS WAF</th><td>The address, a fast front door in India, and a firewall in front of everything.</td></tr>
+                  <tr><th scope="row">S3 (web)</th><td>Holds the built web app that CloudFront serves.</td></tr>
+                  <tr><th scope="row">Amazon Cognito</th><td>Accounts, passwords, two-step sign-in, and each person's role and company.</td></tr>
+                  <tr><th scope="row">Application Load Balancer</th><td>Spreads API calls across the running containers and checks they are healthy.</td></tr>
+                  <tr><th scope="row">ECS on Fargate</th><td>Runs the API and the background workers in containers without servers to manage. Chosen over Lambda because inventory traffic is steady through the working day and the API keeps a warm connection pool to the database.</td></tr>
+                  <tr><th scope="row">Amazon RDS for PostgreSQL</th><td>The system of record, in two availability zones so one can fail without stopping work, with automated backups and point-in-time recovery. Aurora PostgreSQL is the upgrade path if Creston Store outgrows it.</td></tr>
+                  <tr><th scope="row">S3 (documents)</th><td>Mill test certificates, weighbridge slips, invoices and photos, with versioning so nothing is overwritten.</td></tr>
+                  <tr><th scope="row">SQS and EventBridge</th><td>Queues the slow work (e-way bills and e-invoice reporting to the IRP, PDFs, low-stock alerts) so the person recording a sale never waits on it.</td></tr>
+                  <tr><th scope="row">Amazon SES</th><td>Sends invoices and alerts by email.</td></tr>
+                  <tr><th scope="row">CloudWatch and CloudTrail</th><td>Logs, alarms when something breaks, and a record of every change to the infrastructure.</td></tr>
+                  <tr><th scope="row">AWS Backup, KMS, Secrets Manager</th><td>Backups copied to a second region, encryption keys for data at rest, and database and API passwords kept out of the code.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>The whole setup is written as code with the AWS CDK in TypeScript, so a second environment for testing is an exact copy, and every change is reviewed. GitHub Actions builds and deploys, signing in to AWS with short-lived credentials rather than stored keys.</p>
+          </section>
+
+          <!-- 5 -->
+          <section class="pf-sec" id="apps" aria-labelledby="apps-title">
+            <h2 class="pf-h2" id="apps-title">Web, tablet and phone</h2>
+            <ul class="pf-list">
+              <li><strong>Web app.</strong> React and TypeScript, built with Vite and served from CloudFront. This is where accounts and owners work: invoices, reports, settings.</li>
+              <li><strong>Phone and tablet app.</strong> One React Native app built with Expo runs on Android and iPhone, phones and tablets, and lays itself out for each screen. This is where the yard works: receiving, moving, counting and dispatching, with the camera for photos and QR labels.</li>
+              <li><strong>Shared code.</strong> Both apps use the same TypeScript types, the same validation rules and the same API client, so a field means the same thing on every screen.</li>
+            </ul>
+            <h3 class="pf-h3">Working offline</h3>
+            <p>Yards often have weak network. The phone and tablet app keeps a copy of the stock it needs in SQLite and records movements into a local queue. Each movement carries its own ID, so sending it twice can never record it twice. When the network returns the queue goes to the server, which applies each movement in order. If one would sell stock that is no longer there, the server rejects it and flags it for a person to resolve, instead of letting stock go negative.</p>
+          </section>
+
+          <!-- 6 -->
+          <section class="pf-sec" id="companies" aria-labelledby="companies-title">
+            <h2 class="pf-h2" id="companies-title">Many companies, one system</h2>
+            <p>Creston Store is built for any business from day one, with Creston Metals as the first. Every row in the database carries a company ID, and PostgreSQL row-level security makes the database itself refuse to show one company's rows to another, even if the application code has a bug.</p>
+            <p>Each company keeps its own GSTIN and state, financial year, HSN length, tax thresholds, yards, users and document numbering. Each person has a role: owner, accounts, store, sales or viewer. A person can belong to more than one company and switch between them.</p>
+          </section>
+
+          <!-- 7 -->
+          <section class="pf-sec" id="security" aria-labelledby="security-title">
+            <h2 class="pf-h2" id="security-title">Security and records</h2>
+            <ul class="pf-list">
+              <li><strong>Sign-in.</strong> Two-step sign-in for owners and accounts; sessions expire.</li>
+              <li><strong>Encryption.</strong> Encrypted in transit everywhere and at rest in the database, backups and documents.</li>
+              <li><strong>Audit trail.</strong> Every movement records who made it, when, from which device, and what it replaced. Old movements are never edited.</li>
+              <li><strong>Backups.</strong> Automated database backups with point-in-time recovery, copied to a second region.</li>
+              <li><strong>Keeping records.</strong> GST law requires accounts and records to be kept for years; at the time of writing, 72 months from the due date of the annual return. Documents move to cheaper long-term storage after a year and are kept for the full period.</li>
+            </ul>
+          </section>
+
+          <!-- 8 -->
+          <section class="pf-sec" id="order" aria-labelledby="order-title">
+            <h2 class="pf-h2" id="order-title">The order it ships in</h2>
+            <ol class="pf-phases">
+              <li data-phase>
+                <h3>Creston Metals goes live</h3>
+                <p>Items with HSN and GST, yards and bays, purchase receipts, transfers, sales invoices, stock on hand and value, and the core reports. Web app first.</p>
+              </li>
+              <li data-phase>
+                <h3>The yard goes mobile</h3>
+                <p>The phone and tablet app with offline work, QR labels on bundles and coils, photos and weighbridge slips. E-way bills and e-invoices through the chosen GST Suvidha Provider.</p>
+              </li>
+              <li data-phase>
+                <h3>Open to other businesses</h3>
+                <p>Company sign-up, onboarding and plans. The database is already built for many companies, so this is product work, not a rebuild. Pricing is not decided.</p>
+              </li>
+            </ol>
+          </section>
+
+          <aside class="pf-next">
+            <p>See the stock ledger working with sample data.</p>
+            <a class="btn btn--primary btn--lg" href="/store/app/" data-page-transition data-btn>
+              <span class="btn__fill"></span><span class="btn__label">Try now</span><span class="btn__icon" aria-hidden="true">→</span>
+            </a>
+          </aside>
+        </article>
+      </div>
+    </main>
+
+    <footer class="store-foot">
+      <div class="sx-wrap store-foot__inner">
+        <span>Creston Store is a product of <a href="/" data-page-transition>Creston Metals</a>.</span>
+        <span>Tax rules on this page are a summary; confirm them with your chartered accountant.</span>
+        <span>© <span data-year>2026</span></span>
+      </div>
+    </footer>
+  </body>
+</html>

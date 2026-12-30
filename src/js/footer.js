@@ -26,7 +26,7 @@ export function renderFooter() {
           <p>Sourcing and trading the ferrous and non-ferrous metals that build India.</p>
           <address><a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a><a href="tel:+919265068741">+91 92650 68741</a><a href="https://maps.app.goo.gl/SikjziNRJomTtyTr5" target="_blank" rel="noopener noreferrer">Dadra and Nagar Haveli, India</a></address>
         </div>
-        <nav class="site-footer__column" aria-label="Company"><h3>Company</h3><ul><li><a href="${home}#about">Who we are</a></li><li><a href="${home}#industries">Industries</a></li><li><a href="${quote}">Contact us</a></li></ul></nav>
+        <nav class="site-footer__column" aria-label="Company"><h3>Company</h3><ul><li><a href="${home}#about">Who we are</a></li><li><a href="${home}#industries">Industries</a></li><li><a href="${quote}">Contact us</a></li><li><a href="/store/" data-page-transition>Creston Store</a></li></ul></nav>
         ${columns}
         <nav class="site-footer__column" aria-label="Services"><h3>Services</h3><ul><li><a href="${purchase}">Buying and delivery</a></li><li><a href="${quote}">Request a quote</a></li></ul></nav>
       </div>

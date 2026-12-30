@@ -1,0 +1,392 @@
+/* ------------------------------------------------------------------
+   Creston Store — shared chrome for the marketing pages
+   Nav, footer, the weighbridge readout, and the type roles the landing
+   and platform pages share. Tokens: src/store/tokens.css.
+------------------------------------------------------------------- */
+:root {
+  --store-nav-h: 72px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 200;
+  left: 16px;
+  top: 12px;
+  padding: 12px 18px;
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  font-weight: var(--fw-ui);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+::selection {
+  background: var(--gold-300);
+  color: var(--on-accent);
+}
+
+:focus-visible {
+  outline-color: var(--accent-fill);
+}
+
+.sx-wrap {
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
+}
+
+/* ---------- nav ---------- */
+.store-nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  height: var(--store-nav-h);
+  padding-inline: var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: var(--bg);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s;
+}
+
+.store-nav.is-solid {
+  border-bottom-color: var(--line);
+}
+
+.store-nav__end {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 1.75rem);
+}
+
+.store-nav .brand__word small,
+.store-foot a,
+.sx-link {
+  color: var(--accent);
+}
+
+.store-nav__link {
+  font-stretch: var(--wdth-ui);
+  font-weight: var(--fw-ui);
+  font-size: 0.8125rem;
+  letter-spacing: var(--track-ui);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition: color 0.2s;
+}
+
+.store-nav__link:hover {
+  color: var(--text);
+}
+
+.store-nav__try {
+  padding: 0.95em 1.3em;
+}
+
+@media (max-width: 640px) {
+  .store-nav__link {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .store-nav .brand__word {
+    display: none;
+  }
+
+  .readout [data-clock] {
+    display: none;
+  }
+}
+
+/* ---------- shared type ---------- */
+.sx-h2 {
+  font-family: var(--font-display);
+  font-stretch: var(--wdth-display);
+  font-weight: var(--fw-display);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-display);
+  letter-spacing: var(--track-display);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.sx-h2 em,
+.sx-title em {
+  font-style: italic;
+  color: var(--accent-em);
+}
+
+.sx-body {
+  max-width: 52ch;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+
+.sx-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+}
+
+.sx-link {
+  position: relative;
+  font-stretch: var(--wdth-ui);
+  font-weight: var(--fw-ui);
+  font-size: 0.875rem;
+  letter-spacing: var(--track-ui);
+  text-transform: uppercase;
+  padding-block: 0.5rem;
+}
+
+.sx-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.2rem;
+  height: 1px;
+  background: currentColor;
+  transform-origin: right;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.sx-link:hover::after {
+  transform: scaleX(0);
+}
+
+/* ---------- the weighbridge readout ---------- */
+.readout {
+  --cut: var(--chamfer-lg);
+  --pad: clamp(16px, 2.2vw, 30px);
+  position: relative;
+  isolation: isolate;
+  padding: var(--pad);
+  background: var(--bezel-edge);
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+}
+
+.readout::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  background: var(--bezel);
+  clip-path: inherit;
+}
+
+/* two screw heads on the uncut corners */
+.readout::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 10px 10px, var(--screw) 0 2.5px, var(--screw-rim) 3px 3.5px, transparent 4px),
+    radial-gradient(circle at calc(100% - 10px) calc(100% - 10px), var(--screw) 0 2.5px, var(--screw-rim) 3px 3.5px, transparent 4px);
+}
+
+.readout__bar,
+.readout__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-weight: var(--fw-mono);
+  font-size: var(--fs-label);
+  line-height: 1.3;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.readout__foot b {
+  font-weight: var(--fw-mono);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.readout__foot--split {
+  justify-content: flex-start;
+  gap: 2rem;
+}
+
+.readout__state {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  transition: color 0.3s;
+}
+
+.readout__lamp {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--steel-600);
+  transition: background 0.3s, box-shadow 0.4s;
+}
+
+.readout__state.is-weighing .readout__lamp {
+  background: var(--accent-fill);
+  animation: lamp-blink 0.6s steps(2, jump-none) infinite;
+}
+
+.readout__state.is-stable {
+  color: var(--accent);
+}
+
+.readout__state.is-stable .readout__lamp {
+  background: var(--accent-fill);
+  box-shadow: 0 0 0 4px var(--accent-soft), 0 0 18px var(--gold-400);
+}
+
+@keyframes lamp-blink {
+  to {
+    opacity: 0.2;
+  }
+}
+
+.readout__body {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25em;
+  margin-block: clamp(0.5rem, 2vw, 1.5rem);
+}
+
+.readout__figure {
+  display: flex;
+  font-family: var(--font-mono);
+  font-weight: var(--fw-mono);
+  font-variant-numeric: tabular-nums slashed-zero;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--readout-ink);
+  white-space: nowrap;
+}
+
+.readout--hero .readout__figure {
+  font-size: clamp(3rem, 15vw, 17rem);
+}
+
+@media (min-width: 861px) {
+  .readout--hero .readout__figure {
+    font-size: clamp(3rem, 17.5vw, 17rem);
+  }
+}
+
+.readout--compact .readout__figure {
+  font-size: clamp(2.5rem, 6vw, 5.5rem);
+}
+
+.readout__unit {
+  font-family: var(--font-display);
+  font-stretch: var(--wdth-display);
+  font-weight: var(--fw-display);
+  font-size: clamp(1.5rem, 4vw, 4rem);
+  line-height: 1;
+  color: var(--accent-em);
+}
+
+.readout--compact .readout__unit {
+  font-size: clamp(1.25rem, 2vw, 2rem);
+}
+
+/* digit columns (built by readout.js) */
+/* the window is a little taller than a digit, so a turning column shows
+   only the edge of its neighbours */
+.rd {
+  --cell: 0.86em;
+  display: inline-block;
+  height: var(--cell);
+  overflow: hidden;
+}
+
+.rd__strip {
+  display: block;
+  will-change: transform;
+}
+
+.rd__strip > span {
+  display: block;
+  height: var(--cell);
+  line-height: var(--cell);
+}
+
+.readout__figure {
+  position: relative;
+  isolation: isolate;
+}
+
+.rd-ghost {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: flex;
+  color: color-mix(in srgb, var(--readout-ink) 4.5%, transparent);
+  pointer-events: none;
+}
+
+.rd-ghost__cell {
+  height: 0.86em;
+  line-height: 0.86em;
+}
+
+.rd-ghost .rd--dot {
+  color: inherit;
+}
+
+.rd--dot {
+  display: inline-block;
+  line-height: 0.86em;
+  width: 0.42em;
+  text-align: center;
+  color: var(--accent-em);
+}
+
+/* ---------- footer ---------- */
+.store-foot {
+  border-top: 1px solid var(--line);
+  padding-block: 1.75rem;
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+.store-foot__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+}
+
+.store-foot a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .readout__state.is-weighing .readout__lamp {
+    animation: none;
+  }
+}

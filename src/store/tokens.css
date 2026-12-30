@@ -1,0 +1,92 @@
+/* ------------------------------------------------------------------
+   Creston Store — design tokens
+   Loaded after the Creston Metals tokens (src/styles/tokens.css), so the
+   ink and steel scales, Archivo and JetBrains Mono, and both themes are
+   shared with the parent brand. This file adds the gold scale sampled
+   from the logo's ribbon, re-points the accent at it, and adds the
+   product-UI tokens the app needs. See store/DESIGN.md.
+------------------------------------------------------------------- */
+:root,
+.theme-night {
+  /* Gold — sampled from the logo ribbon: highlight #f5b967, body #e09a40,
+     brushed #ad733c, shadow #74441a. The same in both themes. */
+  --gold-50: #fff7e8;
+  --gold-100: #ffecc8;
+  --gold-200: #fbd697;
+  --gold-300: #f5b967;
+  --gold-400: #e9a24a;
+  --gold-500: #d4893a;
+  --gold-600: #ad733c;
+  --gold-700: #8a5524;
+  --gold-800: #74441a;
+  --gold-900: #412610;
+
+  /* Shared Creston components (buttons, toggles) read the ember scale;
+     on Store pages it points at the logo gold. */
+  --ember-200: var(--gold-200);
+  --ember-300: var(--gold-300);
+  --ember-400: var(--gold-400);
+  --ember-500: var(--gold-500);
+  --ember-600: var(--gold-600);
+  --ember-700: var(--gold-800);
+
+  /* Accent roles, night */
+  --accent: var(--gold-300); /* gold as text or hairline */
+  --accent-em: var(--gold-300); /* display emphasis */
+  --accent-fill: var(--gold-400); /* buttons, lamps, active fills */
+  --accent-soft: color-mix(in srgb, var(--gold-400) 14%, transparent);
+  --on-accent: #120b04; /* text on a gold fill — never flips */
+  --glow-gold: radial-gradient(closest-side, rgba(245, 185, 103, 0.42), rgba(245, 185, 103, 0) 100%);
+
+  /* Status — product UI only. Nothing healthy needs colour: in-stock stays
+     neutral, gold asks for attention, rust reports a problem. */
+  --status-low: var(--gold-300);
+  --status-out: #e5775e;
+  --status-out-soft: color-mix(in srgb, #e5775e 16%, transparent);
+
+  /* Readout bezel */
+  --bezel: linear-gradient(160deg, #1b1d21 0%, #0c0d10 60%, #08090b 100%);
+  --bezel-edge: linear-gradient(150deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.05) 40%, rgba(245, 185, 103, 0.35));
+  --readout-ink: var(--steel-50);
+  --screw: #3a3d43;
+  --screw-rim: rgba(255, 255, 255, 0.14);
+}
+
+:root[data-theme='light'] {
+  --accent: var(--gold-700); /* 5.7:1 on paper */
+  --accent-em: var(--gold-600); /* display sizes only, 3.7:1 */
+  --accent-fill: var(--gold-400);
+  --accent-soft: color-mix(in srgb, var(--gold-400) 20%, transparent);
+  --glow-gold: radial-gradient(closest-side, rgba(233, 162, 74, 0.45), rgba(233, 162, 74, 0) 100%);
+
+  --status-low: var(--gold-700);
+  --status-out: #a8391f;
+  --status-out-soft: color-mix(in srgb, #a8391f 12%, transparent);
+
+  /* brushed steel by day, not a paper card */
+  --bezel: linear-gradient(160deg, #f1f2f3 0%, #e1e3e6 45%, #d3d6da 100%);
+  --screw: #a7abb2;
+  --screw-rim: rgba(5, 5, 6, 0.18);
+  --bezel-edge: linear-gradient(150deg, rgba(5, 5, 6, 0.32), rgba(5, 5, 6, 0.08) 40%, rgba(173, 115, 60, 0.55));
+}
+
+:root {
+  /* Product UI type: the marketing roles stay as they are; the app works in
+     a fixed, denser scale so screens stay predictable. */
+  --ui-xs: 0.75rem; /* 12 — labels, table heads */
+  --ui-sm: 0.875rem; /* 14 — table cells, secondary */
+  --ui-md: 1rem; /* 16 — body, inputs */
+  --ui-lg: 1.25rem; /* 20 — panel titles */
+  --ui-xl: 1.75rem; /* 28 — view titles */
+
+  --row-h: 48px; /* table row; 44px minimum touch target on phones */
+  --control-h: 44px;
+  --chamfer-sm: 8px;
+  --chamfer: 12px;
+  --chamfer-lg: 22px;
+
+  --app-rail: 248px;
+  --app-rail-compact: 76px;
+  --app-top: 64px;
+  --app-tabs: 68px;
+}
