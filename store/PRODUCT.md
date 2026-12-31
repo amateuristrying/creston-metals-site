@@ -47,7 +47,7 @@ Built by a metals trader for its own yard first, so weight is a first-class unit
 
 ## Capabilities and Constraints
 
-Planned for the first version (none of it is built yet; the `/store/app/` demo runs on sample data in the browser):
+Planned for the first version (none of it is built yet). The `/store/app/` demo starts from an empty store in the browser, with a step-by-step guide and a library of common materials; nothing in it is real data:
 
 - Items with HSN code, GST rate, unit of measure and conversions (for example pieces to kilograms by theoretical weight).
 - Multiple companies, locations and bins; batches with heat numbers and attached certificates.
@@ -67,7 +67,7 @@ Tax thresholds and rates change and differ by item, so they are stored as settin
 
 ## Evidence on Hand
 
-None yet. There are no customers, testimonials, usage numbers or benchmarks, and future work must not invent any. The demo's figures are sample data and must be labelled as such.
+None yet. There are no customers, testimonials, usage numbers or benchmarks, and future work must not invent any. The demo holds only what a visitor types into it and must be labelled as such.
 
 ## Product Principles
 

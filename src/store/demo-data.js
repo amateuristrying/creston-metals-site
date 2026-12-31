@@ -1,13 +1,12 @@
 /* ------------------------------------------------------------------
-   Sample data for the Creston Store demo. Everything here is invented
-   for illustration: items are real Creston product lines with their HSN
-   headings, but quantities, rates, heats and parties are samples.
-   Stock is never stored: it is the sum of the movements, as in the
-   real product.
+   Reference data for the Creston Store demo. The demo starts empty:
+   nothing here is stock. MATERIALS is a starting library people pick
+   from or ignore; any name can be typed instead. HSN codes are the
+   4-digit headings and GST is the usual rate; both are suggestions the
+   company's chartered accountant confirms, and both stay editable.
 ------------------------------------------------------------------- */
 export const COMPANY = {
   name: 'Creston Metals',
-  gstin: '26XXXXX0000X1Z5',
   state: 'Dadra and Nagar Haveli and Daman and Diu',
 };
 
@@ -15,15 +14,24 @@ export const STATES = [
   'Dadra and Nagar Haveli and Daman and Diu',
   'Gujarat',
   'Maharashtra',
+  'Goa',
   'Karnataka',
   'Tamil Nadu',
   'Telangana',
+  'Andhra Pradesh',
+  'Kerala',
   'Rajasthan',
   'Madhya Pradesh',
+  'Chhattisgarh',
+  'Odisha',
+  'West Bengal',
+  'Uttar Pradesh',
+  'Haryana',
+  'Punjab',
   'Delhi',
 ];
 
-// The value above which a consignment needs an e-way bill. A setting, not law in code.
+// Settings, not law written into code.
 export const SETTINGS = { ewayThreshold: 50000, hsnDigits: 4 };
 
 export const YARDS = [
@@ -31,50 +39,81 @@ export const YARDS = [
   { id: 'B', name: 'Yard B', bays: ['Bay 1', 'Bay 2'] },
 ];
 
-export const ITEMS = [
-  { id: 'tmt12', name: 'TMT bar Fe 500D', spec: '12 mm', family: 'Ferrous', hsn: '721420', gst: 18, reorder: 20, piece: '1 pc (12 m) ≈ 10.67 kg' },
-  { id: 'tmt16', name: 'TMT bar Fe 500D', spec: '16 mm', family: 'Ferrous', hsn: '721420', gst: 18, reorder: 15, piece: '1 pc (12 m) ≈ 18.96 kg' },
-  { id: 'hrc', name: 'HR coil', spec: '2.5 mm', family: 'Ferrous', hsn: '720839', gst: 18, reorder: 30, piece: 'per coil, by weighment' },
-  { id: 'crc', name: 'CR coil', spec: '1.0 mm', family: 'Ferrous', hsn: '720917', gst: 18, reorder: 10, piece: 'per coil, by weighment' },
-  { id: 'billet', name: 'Billet', spec: '125 × 125 mm', family: 'Ferrous', hsn: '7207', gst: 18, reorder: 40, piece: 'per piece, by weighment' },
-  { id: 'angle', name: 'Angle', spec: '65 × 65 × 6 mm', family: 'Ferrous', hsn: '721621', gst: 18, reorder: 8, piece: '1 m ≈ 5.80 kg' },
-  { id: 'ss304', name: 'Stainless sheet 304, cold-rolled', spec: '2 mm', family: 'Ferrous', hsn: '721933', gst: 18, reorder: 5, piece: 'per sheet, by weighment' },
-  { id: 'cu', name: 'Copper cathode', spec: 'LME Grade A', family: 'Non-ferrous', hsn: '740311', gst: 18, reorder: 5, piece: 'per bundle, by weighment' },
-  { id: 'al', name: 'Aluminium ingot', spec: '99.7%', family: 'Non-ferrous', hsn: '760110', gst: 18, reorder: 8, piece: 'per ingot ≈ 22 kg' },
-  { id: 'zn', name: 'Zinc ingot', spec: 'SHG 99.995%', family: 'Non-ferrous', hsn: '790111', gst: 18, reorder: 6, piece: 'per ingot ≈ 25 kg' },
-  { id: 'ni', name: 'Nickel cathode', spec: '99.8%', family: 'Non-ferrous', hsn: '750210', gst: 18, reorder: 2, piece: 'per drum, by weighment' },
-  { id: 'pb', name: 'Lead ingot', spec: '99.97%', family: 'Non-ferrous', hsn: '780110', gst: 18, reorder: 3, piece: 'per ingot ≈ 25 kg' },
-  { id: 'sn', name: 'Tin ingot', spec: '99.9%', family: 'Non-ferrous', hsn: '800110', gst: 18, reorder: 0.5, piece: 'per ingot ≈ 25 kg' },
+// [name, hsn, example grade or size]
+export const MATERIALS = [
+  {
+    group: 'Long steel',
+    items: [
+      ['TMT bar', '7214', 'Fe 500D, 12 mm'],
+      ['Wire rod', '7213', '5.5 mm, SAE 1008'],
+      ['Round bar', '7214', 'EN8, 40 mm'],
+      ['Angle', '7216', '65 × 65 × 6 mm'],
+      ['Channel', '7216', 'ISMC 100'],
+      ['Beam', '7216', 'ISMB 200'],
+      ['Billet', '7207', '125 × 125 mm'],
+      ['Bloom', '7207', '200 × 200 mm'],
+    ],
+  },
+  {
+    group: 'Flat steel',
+    items: [
+      ['HR coil', '7208', '2.5 mm × 1250 mm'],
+      ['HR plate', '7208', '10 mm, IS 2062 E250'],
+      ['Chequered plate', '7208', '5 mm'],
+      ['CR coil', '7209', '1.0 mm × 1250 mm'],
+      ['CR sheet', '7209', '0.8 mm, 2500 × 1250 mm'],
+      ['GP coil', '7210', '0.5 mm, Z120'],
+      ['Colour-coated sheet', '7210', '0.45 mm, RAL 9002'],
+      ['Stainless steel sheet', '7219', '304, 2 mm'],
+    ],
+  },
+  {
+    group: 'Pipes, wire and fasteners',
+    items: [
+      ['ERW pipe', '7306', '50 NB, medium'],
+      ['Square hollow section', '7306', '40 × 40 × 2 mm'],
+      ['Seamless pipe', '7304', '2 in, SCH 40'],
+      ['GI wire', '7217', '4 mm'],
+      ['Binding wire', '7217', '18 gauge'],
+      ['Nails', '7317', '3 in'],
+      ['Bolts and nuts', '7318', 'M16 × 60, grade 8.8'],
+    ],
+  },
+  {
+    group: 'Non-ferrous',
+    items: [
+      ['Copper cathode', '7403', 'LME Grade A'],
+      ['Copper wire rod', '7408', '8 mm'],
+      ['Brass rod', '7407', 'CW614N, 20 mm'],
+      ['Aluminium ingot', '7601', '99.7%'],
+      ['Aluminium sheet', '7606', '1100, 1 mm'],
+      ['Aluminium extrusion', '7604', '6063 T6'],
+      ['Zinc ingot', '7901', 'SHG 99.995%'],
+      ['Lead ingot', '7801', '99.97%'],
+      ['Nickel cathode', '7502', '99.8%'],
+      ['Tin ingot', '8001', '99.9%'],
+    ],
+  },
+  {
+    group: 'Scrap',
+    items: [
+      ['Iron and steel scrap', '7204', 'HMS 1 & 2'],
+      ['Copper scrap', '7404', 'Millberry'],
+      ['Aluminium scrap', '7602', 'Taint tabor'],
+    ],
+  },
+  {
+    group: 'Ferro alloys',
+    items: [
+      ['Ferro manganese', '7202', 'HC, 70% Mn'],
+      ['Ferro silicon', '7202', '70% Si'],
+    ],
+  },
 ];
 
-const H = 3600e3;
-const D = 24 * H;
-
-// [hours ago, type, item, heat, qty (t), from, to, rate (₹/t), party, by]
-const SEED = [
-  [D * 20, 'receipt', 'tmt12', 'H-24102', 38.4, null, 'A:Bay 1', 54800, 'Mill dispatch, Raipur', 'R. Patel'],
-  [D * 19, 'receipt', 'hrc', 'C-88014', 46.2, null, 'A:Bay 2', 53200, 'Stockist, Vapi', 'R. Patel'],
-  [D * 18, 'receipt', 'billet', 'B-5521', 62.0, null, 'B:Bay 1', 45600, 'Mill dispatch, Raigarh', 'S. Desai'],
-  [D * 17, 'receipt', 'cu', 'CU-2611', 9.8, null, 'A:Bay 3', 905000, 'Importer, Mumbai', 'R. Patel'],
-  [D * 16, 'receipt', 'tmt16', 'H-24109', 22.6, null, 'A:Bay 1', 54600, 'Mill dispatch, Raipur', 'S. Desai'],
-  [D * 15, 'receipt', 'al', 'AL-7730', 12.4, null, 'A:Bay 3', 243000, 'Smelter dispatch, Odisha', 'R. Patel'],
-  [D * 14, 'receipt', 'crc', 'C-90122', 14.5, null, 'A:Bay 2', 61500, 'Stockist, Vapi', 'S. Desai'],
-  [D * 13, 'receipt', 'zn', 'ZN-1408', 8.6, null, 'A:Bay 3', 283000, 'Smelter dispatch, Udaipur', 'R. Patel'],
-  [D * 12, 'receipt', 'angle', 'S-3310', 11.2, null, 'B:Bay 2', 57400, 'Rolling mill, Bhavnagar', 'S. Desai'],
-  [D * 11, 'receipt', 'ss304', 'SS-4471', 6.3, null, 'A:Bay 4', 208000, 'Stockist, Ahmedabad', 'R. Patel'],
-  [D * 10, 'receipt', 'ni', 'NI-0907', 1.8, null, 'A:Bay 3', 1540000, 'Importer, Mumbai', 'R. Patel'],
-  [D * 9, 'receipt', 'pb', 'PB-2201', 4.2, null, 'A:Bay 4', 193000, 'Refiner, Silvassa', 'S. Desai'],
-  [D * 8, 'receipt', 'sn', 'SN-0316', 0.9, null, 'A:Bay 4', 2980000, 'Importer, Mumbai', 'R. Patel'],
-  [D * 7, 'sale', 'crc', 'C-90122', 7.0, 'A:Bay 2', null, 66800, 'Fabricator, Daman|Dadra and Nagar Haveli and Daman and Diu', 'K. Shah'],
-  [D * 6, 'transfer', 'hrc', 'C-88014', 8.2, 'A:Bay 2', 'B:Bay 2', null, null, 'S. Desai'],
-  [D * 5, 'sale', 'ni', 'NI-0907', 1.8, 'A:Bay 3', null, 1612000, 'Plating works, Pune|Maharashtra', 'K. Shah'],
-  [D * 4, 'sale', 'sn', 'SN-0316', 0.5, 'A:Bay 4', null, 3110000, 'Solder maker, Surat|Gujarat', 'K. Shah'],
-  [D * 3, 'receipt', 'tmt12', 'H-24117', 24.5, null, 'A:Bay 4', 55600, 'Mill dispatch, Raipur', 'R. Patel'],
-  [D * 2, 'sale', 'tmt12', 'H-24102', 21.0, 'A:Bay 1', null, 59200, 'Builder, Silvassa|Dadra and Nagar Haveli and Daman and Diu', 'K. Shah'],
-  [D * 1, 'transfer', 'billet', 'B-5521', 12.0, 'B:Bay 1', 'A:Bay 1', null, null, 'S. Desai'],
-  [H * 5, 'sale', 'tmt16', 'H-24109', 9.4, 'A:Bay 1', null, 58900, 'Contractor, Nashik|Maharashtra', 'K. Shah'],
-  [H * 2, 'receipt', 'cu', 'CU-2614', 3.2, null, 'A:Bay 3', 912000, 'Importer, Mumbai', 'R. Patel'],
-];
+export const MATERIAL_INDEX = Object.fromEntries(
+  MATERIALS.flatMap(({ group, items }) => items.map(([name, hsn, example]) => [name.toLowerCase(), { name, hsn, example, family: group }])),
+);
 
 export function fyOf(date) {
   const y = date.getFullYear() - (date.getMonth() < 3 ? 1 : 0);
@@ -84,32 +123,6 @@ export function fyOf(date) {
 const PREFIX = { receipt: 'GRN', transfer: 'TRF', sale: '', adjust: 'ADJ' };
 export function nextNumber(movements, type, date = new Date()) {
   const fy = fyOf(date);
-  const count = movements.filter((m) => m.type === type).length;
-  const base = { receipt: 170, transfer: 60, sale: 138, adjust: 10 }[type];
-  const seq = String(base + count + 1).padStart(4, '0');
+  const seq = String(movements.filter((m) => m.type === type).length + 1).padStart(4, '0');
   return PREFIX[type] ? `CS/${PREFIX[type]}/${fy}/${seq}` : `CS/${fy}/${seq}`;
-}
-
-export function seedMovements(now = Date.now()) {
-  const list = [];
-  SEED.forEach(([ago, type, item, heat, qty, from, to, rate, party, by], i) => {
-    const at = now - ago;
-    const [partyName, partyState] = (party || '').split('|');
-    list.push({
-      id: `seed-${i}`,
-      no: nextNumber(list, type, new Date(at)),
-      type,
-      at,
-      item,
-      batch: heat,
-      qty,
-      from,
-      to,
-      rate,
-      party: partyName || null,
-      partyState: partyState || null,
-      by,
-    });
-  });
-  return list;
 }

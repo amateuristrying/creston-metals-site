@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Creston Store — Demo</title>
-    <meta name="description" content="Try Creston Store with sample stock: overview, stock by batch and yard, the movement ledger, items with HSN codes, and recording receipts, transfers and sales." />
+    <meta name="description" content="Try Creston Store from an empty store: add the materials you trade, receive them, sell them and read the ledger, with a guide at every step." />
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#f6f6f4" />
     <link rel="icon" href="/favicon.png" />
@@ -31,6 +31,8 @@
         <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
         <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></symbol>
         <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z" /></symbol>
+        <symbol id="i-guide" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.6" /><circle cx="12" cy="17" r=".6" /></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></symbol>
       </defs>
     </svg>
 
@@ -55,9 +57,10 @@
       <div class="rail__foot">
         <div class="rail__company">
           <span class="rail__company-name">Creston Metals</span>
-          <span class="rail__company-meta">Sample data · GSTIN masked</span>
+          <span class="rail__company-meta">Demo · saved in this browser only</span>
         </div>
-        <button class="rail__tool" type="button" data-reset title="Reset sample data"><svg class="icon" aria-hidden="true"><use href="#i-reset" /></svg><span>Reset sample data</span></button>
+        <button class="rail__tool" type="button" data-guide-start title="Show the guide"><svg class="icon" aria-hidden="true"><use href="#i-guide" /></svg><span>Show the guide</span></button>
+        <button class="rail__tool" type="button" data-reset title="Start over with an empty store"><svg class="icon" aria-hidden="true"><use href="#i-reset" /></svg><span>Start over</span></button>
         <a class="rail__tool" href="/store/" data-page-transition title="Leave the demo"><svg class="icon" aria-hidden="true"><use href="#i-exit" /></svg><span>Leave the demo</span></a>
       </div>
     </aside>
@@ -71,7 +74,8 @@
         <h1 class="top__h1" data-title>Overview</h1>
       </div>
       <div class="top__end">
-        <span class="top__badge">Sample<span class="top__badge-more"> data</span></span>
+        <span class="top__badge">Demo<span class="top__badge-more"> mode</span></span>
+        <button class="top__icon top__guide" type="button" data-guide-start aria-label="Show the guide"><svg class="icon" aria-hidden="true"><use href="#i-guide" /></svg></button>
         <button class="top__icon" type="button" data-theme-button aria-label="Switch to dark theme">
           <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun" /></svg>
           <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon" /></svg>
@@ -96,6 +100,7 @@
           <h2 id="sheet-title">Record movement</h2>
           <button class="top__icon" type="button" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close" /></svg></button>
         </header>
+        <div class="guide" data-guide-slot hidden></div>
 
         <fieldset class="seg" data-type-field>
           <legend class="visually-hidden">Movement type</legend>
@@ -115,6 +120,81 @@
         </footer>
       </form>
     </dialog>
+
+    <dialog class="sheet" data-item-sheet aria-labelledby="item-title">
+      <form class="sheet__form sheet__form--item" method="dialog" data-item-form novalidate>
+        <header class="sheet__head">
+          <h2 id="item-title">Add item</h2>
+          <button class="top__icon" type="button" data-item-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close" /></svg></button>
+        </header>
+        <div class="guide" data-guide-slot hidden></div>
+        <div class="sheet__body">
+          <div class="field" data-guided="name">
+            <label for="i-name">Material</label>
+            <input id="i-name" name="itemName" list="material-list" required autocomplete="off" placeholder="Search the list or type your own" />
+            <datalist id="material-list" data-material-list></datalist>
+            <span class="field__hint">Pick one below or type any name you use, such as “Mild steel flat” or “Scrap mix, yard B”.</span>
+          </div>
+          <div class="picks" data-picks data-guided="picks"></div>
+          <div class="field">
+            <label for="i-spec">Grade or size</label>
+            <input id="i-spec" name="spec" autocomplete="off" placeholder="Fe 500D, 12 mm" />
+          </div>
+          <div class="field__row">
+            <div class="field">
+              <label for="i-hsn">HSN code</label>
+              <input id="i-hsn" name="hsn" inputmode="numeric" autocomplete="off" placeholder="7214" maxlength="8" />
+            </div>
+            <div class="field">
+              <label for="i-gst">GST (%)</label>
+              <input id="i-gst" name="gst" type="number" inputmode="decimal" min="0" max="40" step="0.25" value="18" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="i-reorder">Reorder level (t)</label>
+            <input id="i-reorder" name="reorder" type="number" inputmode="decimal" min="0" step="0.001" placeholder="Optional" />
+            <span class="field__hint">Creston Store flags the item when stock falls below this.</span>
+          </div>
+          <p class="sheet__note">HSN codes and GST rates are suggestions. Confirm them with your chartered accountant.</p>
+        </div>
+        <footer class="sheet__foot">
+          <button class="btn btn--ghost" type="button" data-item-close data-btn><span class="btn__fill"></span><span class="btn__label">Cancel</span></button>
+          <button class="btn btn--primary" type="submit" data-btn><span class="btn__fill"></span><span class="btn__label">Save item</span></button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog class="welcome" data-welcome aria-labelledby="welcome-title">
+      <div class="welcome__body">
+        <h2 class="welcome__title" id="welcome-title">Your store is empty.</h2>
+        <p class="welcome__text">This demo starts from scratch, the way your company would. The guide walks you through your first entries in about two minutes, using real screens.</p>
+        <ol class="welcome__steps">
+          <li>Add a material you trade</li>
+          <li>Receive it into a yard</li>
+          <li>Sell some of it</li>
+          <li>Read the ledger</li>
+        </ol>
+        <p class="welcome__note">Everything you enter stays in this browser. You can leave the guide at any step.</p>
+      </div>
+      <footer class="welcome__foot">
+        <button class="btn btn--ghost" type="button" data-welcome-skip data-btn><span class="btn__fill"></span><span class="btn__label">I’ll explore on my own</span></button>
+        <button class="btn btn--primary" type="button" data-welcome-start data-btn><span class="btn__fill"></span><span class="btn__label">Start the guide</span></button>
+      </footer>
+    </dialog>
+
+    <div class="coach" data-coach hidden>
+      <div class="coach__ring" data-coach-ring></div>
+      <section class="coach__card" data-coach-card aria-live="polite" aria-labelledby="coach-title">
+        <h2 class="coach__title" id="coach-title" data-coach-title></h2>
+        <p class="coach__text" data-coach-text></p>
+        <footer class="coach__foot">
+          <span class="coach__count" data-coach-count></span>
+          <span class="coach__bar" aria-hidden="true"><span data-coach-bar></span></span>
+          <button class="coach__exit" type="button" data-guide-exit>Exit guide</button>
+          <button class="btn btn--primary coach__next" type="button" data-coach-next hidden><span class="btn__label">Next</span></button>
+        </footer>
+      </section>
+    </div>
 
     <div class="toast" data-toast role="status" aria-live="polite"></div>
   </body>

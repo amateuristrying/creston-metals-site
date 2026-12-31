@@ -114,6 +114,9 @@ Touch targets are at least 44px (`--control-h`). Table rows are 48px (`--row-h`)
 | **Table** | Mono uppercase heads, 48px rows, numbers right-aligned and tabular, HSN codes in gold, item spec on a second line. Sticky head. Full tables become card lists under 1100px; compact ones (Latest movements) under 700px. |
 | **Badge** | Receipt: gold tint. Sale: solid ink. Transfer: outline. |
 | **Sheet** | Record movement. Right-hand drawer on desktop and tablet, bottom sheet on phones. Opens with focus on the type choice. Segmented type control, boxed 44px inputs, live summary (GST split, e-way bill note). Errors appear under the field they concern, marked `aria-invalid` and linked by `aria-describedby`; an oversell disables Record and withholds the preview. |
+| **First run** | The demo opens empty. A welcome dialog (what you will do, how long, an "explore on my own" exit) offers the guide. Empty states on every view say what will appear there and offer the one action that fills it. The overview carries a three-step Get started checklist until each step is done. |
+| **Guide** | Eleven steps on real screens, each waiting for the visitor to do the thing. Over the page: a gold ring around the target with the page dimmed at 42%, and a card beside it (title, one instruction, progress, Exit guide). Inside a sheet: a gold-tinted banner at the top and the fields it means outlined in gold. Closing a sheet early steps the guide back to the button that opens it. The **?** button in the top bar restarts it. |
+| **Material picker** | Add item: a free-text Material field with a datalist, and 38 common materials in six groups (long steel, flat steel, pipes and fasteners, non-ferrous, scrap, ferro alloys) as chips. Picking one fills the HSN heading and an example grade; any name can be typed instead, filed under Other. HSN must be 4, 6 or 8 digits; duplicates (same name and grade) are refused at the field. |
 | **Toast** | Inverted surface, document number in mono gold, auto-dismisses. |
 | **Icons** | Authored inline SVG, 24px grid, 1.6 stroke, round caps. No emoji or Unicode stand-ins. |
 
@@ -139,4 +142,4 @@ Built on GSAP (ScrollTrigger, SplitText, ScrambleText, DrawSVG, MotionPath).
 
 ## 7. Voice
 
-The parent voice, applied to inventory: concrete nouns (heat number, bay, weighment, e-way bill), short sentences, no superlatives. Every figure shown in a demo or on a marketing page is labelled as sample data. Tax rules are stated as summaries with a pointer to the company's chartered accountant.
+The parent voice, applied to inventory: concrete nouns (heat number, bay, weighment, e-way bill), short sentences, no superlatives. Figures on marketing pages are labelled as sample data; the demo holds only what the visitor enters. Tax rules are stated as summaries with a pointer to the company's chartered accountant. Guide copy is one instruction per step, in the imperative ("Open Items.", "Tap Add item."), with the reason in a second short sentence.

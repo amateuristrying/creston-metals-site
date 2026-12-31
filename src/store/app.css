@@ -702,10 +702,20 @@ li.is-new {
   background: color-mix(in srgb, var(--ink-950) 55%, transparent);
 }
 
+/* a column: whatever shows (guide, type switch, errors), the body takes the rest and scrolls */
 .sheet__form {
-  display: grid;
-  grid-template-rows: auto auto 1fr auto auto auto;
+  display: flex;
+  flex-direction: column;
   height: 100%;
+}
+
+.sheet__form > * {
+  flex: none;
+}
+
+.sheet__form > .sheet__body {
+  flex: 1 1 auto;
+  min-height: 0;
 }
 
 .sheet__head {
@@ -1076,5 +1086,438 @@ li.is-new {
 
   .toast {
     bottom: calc(var(--app-tabs) + 16px + env(safe-area-inset-bottom));
+  }
+}
+
+/* ==================================================================
+   First run: empty states, checklist, material picker, guide
+================================================================== */
+.empty-state {
+  display: grid;
+  justify-items: start;
+  gap: 0.6rem;
+  max-width: 34rem;
+  margin: clamp(24px, 6vh, 72px) auto;
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px dashed var(--line-strong);
+  background: var(--bg-card);
+}
+
+.empty-state__title {
+  font-family: var(--font-display);
+  font-stretch: var(--wdth-display);
+  font-weight: var(--fw-display);
+  font-size: var(--ui-lg);
+  letter-spacing: var(--track-display);
+  text-transform: uppercase;
+}
+
+.empty-state__text {
+  color: var(--text-muted);
+  margin-bottom: 0.6rem;
+}
+
+.sheet__body .empty-state {
+  margin: 8px 0;
+}
+
+/* get started */
+.chk__list {
+  display: grid;
+}
+
+.chk__item {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.chk__item:last-child {
+  border-bottom: 0;
+}
+
+.chk__mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: var(--ui-sm);
+  color: var(--text-muted);
+}
+
+.chk__item.is-next .chk__mark {
+  border-color: var(--accent-fill);
+  color: var(--accent);
+}
+
+.chk__item.is-done .chk__mark {
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
+  color: var(--on-accent);
+}
+
+.chk__text {
+  display: grid;
+}
+
+.chk__label {
+  font-weight: var(--fw-ui);
+  font-size: var(--ui-sm);
+}
+
+.chk__item.is-done .chk__label {
+  color: var(--text-muted);
+}
+
+.chk__hint {
+  font-size: var(--ui-xs);
+  color: var(--text-muted);
+}
+
+.chk__state {
+  font-size: var(--ui-xs);
+  color: var(--text-faint);
+}
+
+.chk__go {
+  min-height: 36px;
+  padding-inline: 14px;
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  font-size: var(--ui-sm);
+  font-weight: var(--fw-ui);
+  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px));
+}
+
+.chk__go:hover {
+  background: var(--gold-300);
+}
+
+button.panel__link {
+  background: none;
+}
+
+/* material picker */
+.picks {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  /* a scrolling box in a grid may shrink to nothing; give it a real height */
+  height: 232px;
+  flex: none;
+  overflow-y: auto;
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg-raised);
+}
+
+.picks__title {
+  margin-bottom: 6px;
+  font-family: var(--font-mono);
+  font-size: var(--ui-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.picks__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pick {
+  min-height: 34px;
+  padding-inline: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-card);
+  font-size: var(--ui-sm);
+  color: var(--text);
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.pick:hover {
+  border-color: var(--accent-fill);
+}
+
+.pick[aria-pressed='true'] {
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
+  color: var(--on-accent);
+  font-weight: var(--fw-ui);
+}
+
+.sheet__note {
+  font-size: var(--ui-xs);
+  color: var(--text-faint);
+}
+
+/* guide, inside a sheet */
+.guide {
+  margin: 16px 24px 0;
+  padding: 14px 16px;
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent-fill) 55%, transparent);
+}
+
+.guide[hidden] {
+  display: none;
+}
+
+.guide__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 6px;
+}
+
+.guide__count {
+  font-family: var(--font-mono);
+  font-size: var(--ui-xs);
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.guide__title {
+  font-weight: var(--fw-heading);
+  font-stretch: var(--wdth-ui);
+}
+
+.guide__text {
+  margin-top: 2px;
+  font-size: var(--ui-sm);
+  color: var(--text-muted);
+}
+
+/* the thing the guide is pointing at */
+.is-guided {
+  outline: 2px solid var(--accent-fill);
+  outline-offset: 4px;
+  animation: guided 1.8s var(--ease-out) infinite;
+}
+
+@keyframes guided {
+  0%,
+  100% {
+    outline-color: var(--accent-fill);
+  }
+  50% {
+    outline-color: color-mix(in srgb, var(--accent-fill) 35%, transparent);
+  }
+}
+
+/* guide, over the page */
+.coach {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+}
+
+.coach[hidden] {
+  display: none;
+}
+
+.coach__ring {
+  position: fixed;
+  box-shadow: 0 0 0 2px var(--accent-fill), 0 0 0 6px var(--accent-soft), 0 0 0 100vmax color-mix(in srgb, var(--ink-950) 42%, transparent);
+  transition: left 0.35s var(--ease-out), top 0.35s var(--ease-out), width 0.35s var(--ease-out), height 0.35s var(--ease-out);
+  animation: ring 1.8s var(--ease-out) infinite;
+}
+
+@keyframes ring {
+  50% {
+    box-shadow: 0 0 0 2px var(--accent-fill), 0 0 0 10px color-mix(in srgb, var(--accent-fill) 10%, transparent), 0 0 0 100vmax color-mix(in srgb, var(--ink-950) 42%, transparent);
+  }
+}
+
+.coach__ring[hidden] {
+  display: none;
+}
+
+.coach__card {
+  position: fixed;
+  width: min(330px, calc(100vw - 32px));
+  padding: 18px 18px 14px;
+  background: var(--bg-card);
+  border: 1px solid color-mix(in srgb, var(--accent-fill) 60%, transparent);
+  box-shadow: 0 18px 40px -12px rgba(5, 5, 6, 0.45);
+  pointer-events: auto;
+  outline: none;
+}
+
+.coach__title {
+  font-stretch: var(--wdth-ui);
+  font-weight: var(--fw-heading);
+  font-size: var(--ui-md);
+}
+
+.coach__text {
+  margin-top: 6px;
+  font-size: var(--ui-sm);
+  color: var(--text-muted);
+}
+
+.coach__foot {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.coach__count {
+  font-family: var(--font-mono);
+  font-size: var(--ui-xs);
+  color: var(--text-muted);
+}
+
+.coach__bar {
+  height: 2px;
+  background: var(--line-strong);
+}
+
+.coach__bar span {
+  display: block;
+  height: 100%;
+  background: var(--accent-fill);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.coach__exit {
+  min-height: 36px;
+  padding-inline: 6px;
+  font-size: var(--ui-sm);
+  font-weight: var(--fw-ui);
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.coach__exit:hover {
+  color: var(--text);
+}
+
+.coach__exit[hidden],
+.coach__next[hidden] {
+  display: none;
+}
+
+.coach__next {
+  padding: 0.85em 1.2em;
+}
+
+/* welcome */
+.welcome {
+  width: min(520px, calc(100vw - 32px));
+  max-width: none;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-card);
+  color: var(--text);
+}
+
+.welcome::backdrop {
+  background: color-mix(in srgb, var(--ink-950) 60%, transparent);
+}
+
+.welcome__body {
+  padding: clamp(22px, 4vw, 36px);
+}
+
+.welcome__title {
+  font-family: var(--font-display);
+  font-stretch: var(--wdth-display);
+  font-weight: var(--fw-display);
+  font-size: clamp(1.6rem, 4vw, 2.25rem);
+  line-height: 1;
+  letter-spacing: var(--track-display);
+  text-transform: uppercase;
+}
+
+.welcome__text {
+  margin-top: 14px;
+  color: var(--text-muted);
+}
+
+.welcome__steps {
+  display: grid;
+  gap: 8px;
+  margin: 20px 0;
+  counter-reset: step;
+}
+
+.welcome__steps li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 500;
+  counter-increment: step;
+}
+
+/* these numbers are the order of the walk-through */
+.welcome__steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--accent-fill);
+  font-family: var(--font-mono);
+  font-size: var(--ui-sm);
+  color: var(--accent);
+}
+
+.welcome__note {
+  font-size: var(--ui-xs);
+  color: var(--text-faint);
+}
+
+.welcome__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px clamp(22px, 4vw, 36px);
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 699px) {
+  .chk__item {
+    grid-template-columns: 32px minmax(0, 1fr);
+    padding: 12px 16px;
+  }
+
+  .chk__go,
+  .chk__state {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .picks {
+    height: 188px;
+  }
+
+  .welcome__foot .btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-guided,
+  .coach__ring {
+    animation: none;
+  }
+
+  .coach__ring {
+    transition: none;
   }
 }
